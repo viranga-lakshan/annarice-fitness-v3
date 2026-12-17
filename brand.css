@@ -241,3 +241,6 @@ body.trainer .t-hero-shade::after{display:block;inset:auto 0 auto 0;top:calc(62s
 body.trainer .t-hero .hero-in{padding:22px var(--gut) 56px;margin-top:-14px}
 body.trainer .t-hero .scroll-cue{display:none}
 }
+
+/* gallery: 5 photos from the Dec 2026 shoot, three even columns */
+@media(min-width:761px){body.trainer .masonry{columns:3}}
