@@ -4,6 +4,23 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var SZ = S.sizes || {};
+
+  /* ---- concept sites only: tell the Axiom team (one e-mail, through the free inbox) that a real person opened the page.
+     Nothing about the visitor is sent: no name, no IP, no cookie. Waits 6 s of real viewing, so link previews and robots do not count.
+     To ignore your own visits, open the site once with ?me=1 at the end of the address. */
+  (function seen() {
+    var N = S.seen; if (!N || !N.url || !/^https?:$/.test(location.protocol) || /^(localhost|127\.|192\.168\.)/.test(location.hostname)) return;
+    try { if (/[?&#]me=1/.test(location.href)) localStorage.setItem('axiom_me', '1'); if (localStorage.getItem('axiom_me')) return; } catch (e) {}
+    if (navigator.webdriver || /bot|crawl|spider|headless|preview|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent)) return;
+    try { var last = +(localStorage.getItem('axiom_seen_' + N.site) || 0); if (Date.now() - last < 3 * 3600e3) return; } catch (e) {}
+    var t0 = Date.now(), moved = false, vis = 0, tick = setInterval(function () { if (!document.hidden) vis++; if (vis >= 6 && moved) { clearInterval(tick); send(); } }, 1000);
+    ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function (ev) { addEventListener(ev, function () { moved = true; }, { passive: true, once: true }); });
+    function send() {
+      try { localStorage.setItem('axiom_seen_' + N.site, String(Date.now())); } catch (e) {}
+      var ref = ''; try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+      try { fetch(N.url, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'seen', site: N.site, host: location.hostname, page: location.pathname.slice(0, 80), w: innerWidth, ref: ref.slice(0, 80) }) }); } catch (e) {}
+    }
+  })();
   function img(slug, alt, lazy) {
     var s = SZ[slug] || [1000, 1000];
     return '<img src="img/' + slug + '.webp" alt="' + alt + '" width="' + s[0] + '" height="' + s[1] + '"' + (lazy === false ? '' : ' loading="lazy"') + ' decoding="async">';

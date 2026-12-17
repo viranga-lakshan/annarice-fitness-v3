@@ -12,7 +12,7 @@ body.tr input:focus,body.tr textarea:focus,body.tr button:focus-visible{outline-
 body.tr .pvh{background:#141416;border-bottom-color:#2c2c30}body.tr .pv{background:#141416;border-color:#2c2c30}body.tr .ph{background:#101012;border-color:#2c2c30}body.tr .dish{background:#101012;border-color:#2c2c30}body.tr .ph .tag{background:rgba(11,11,12,.88);color:var(--acc)}
 body.tr .bar{background:rgba(11,11,12,.95)!important;border-top-color:#2c2c30;box-shadow:0 -8px 28px rgba(0,0,0,.5)}body.tr .bar #pvOpen{background:#2a2a2e;color:#f4f1ea}
 body.tr .trialbar{background:#12201a;border-color:#244436;color:#8fe0b0}body.tr .trialbar.out{background:#2a1a14;border-color:#5a3426;color:#ffb199}body.tr .warn{background:#2a2412;border-color:#5a4a1a;color:#e8cf86}
-body.tr .jump a{background:#1f1f23;color:#f4f1ea;border-color:#2c2c30}body.tr a{color:var(--acc)}body.tr .msg.err{background:#2a1512;color:#ff9c8a;border-color:#5a2a22}body.tr .cl{color:#cfcabf}
+body.tr .jump a{background:#1f1f23;color:#f4f1ea;border-color:#2c2c30}body.tr a{color:var(--acc)}body.tr .msg.ok{background:#12201a;color:#8fe0b0;border:1px solid #244436}body.tr .msg.err{background:#2a1512;color:#ff9c8a;border-color:#5a2a22}body.tr .cl{color:#cfcabf}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:96px}
 header{background:#241810;color:#f4efe8;padding:16px 18px}header h1{margin:0;font-size:19px}header p{margin:2px 0 0;color:#d9c8bd;font-size:14px}
 main{max-width:720px;margin:0 auto;padding:14px 14px 20px}
@@ -28,7 +28,11 @@ button.sec,.btn.sec{background:#eadfd1;color:var(--ink)}button.sm{min-height:38p
 .ph{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#faf6f0}.ph img{width:100%;height:120px;object-fit:cover;display:block;background:#e8e0d4}.ph .b{padding:8px;display:flex;gap:6px;flex-wrap:wrap}
 .ph.gone img{opacity:.3;filter:grayscale(1)}.ph.new{border-color:var(--acc)}.tag{font-size:12px;font-weight:700;color:var(--acc);padding:6px 8px 0}.tag.rm{color:var(--bad)}
 .dish{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;display:flex;gap:12px;flex-wrap:wrap}.dish .ph{width:130px;flex:none}.dish .f{flex:1;min-width:200px}.dish.gone{opacity:.45}
+.wg{margin:26px 0 2px;font-size:18px;padding-top:14px;border-top:1px solid var(--line)}.wg:first-of-type{border-top:0;padding-top:0}
+.wl .wrow{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}.wl .wrow label{margin-top:6px}.wl .wrow .sec{margin-top:8px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:center;z-index:9}
+.vul{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}.vi{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(127,127,127,.07)}.vi .vp{flex:none;width:36px;height:36px;border-radius:10px;background:rgba(127,127,127,.16);display:grid;place-items:center;font-size:14px}.vi.done .vp{background:var(--ok);color:#0b0b0c;font-weight:800}.vi.done{border-color:var(--ok)}.vi.err{border-color:var(--bad)}.vi .vt{flex:1;min-width:0}.vn{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.vs{display:block;font-size:13px;color:var(--mut);margin-top:2px}.vs.err{color:var(--bad)}.vbar{height:8px;border-radius:99px;background:rgba(127,127,127,.25);margin-top:7px;overflow:hidden}.vbar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .25s}.vempty{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--mut);font-size:14px}.vsum{min-height:20px;margin:6px 0 10px;font-size:14px}#s-vup.drop{outline:2px dashed var(--acc);outline-offset:3px}
+select{-webkit-appearance:none;appearance:none;padding-right:38px!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:14px 9px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23241810' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}body.tr select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23f4f1ea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}
 .bar span{color:var(--mut);font-size:14px}.msg{padding:14px 16px;border-radius:12px;margin:14px 0}.msg.err{background:#fde8e6;color:var(--bad)}.msg.ok{background:#e4f4ea;color:var(--ok)}
 .big{text-align:center;padding:40px 18px}.big h2{font-size:24px}.small{font-size:13px;color:var(--mut)}[hidden]{display:none!important}
 .lenmsg{font-size:12.5px;color:#7a6a5c;margin-top:3px}.lenmsg:empty{display:none}.lenmsg.bad{color:#b3261e;font-weight:600}.toolong{border-color:#b3261e!important}
@@ -75,20 +79,21 @@ button,.btn{transition:transform .12s,box-shadow .15s,background .15s;box-shadow
 <script>
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
-var D=null,TOKEN=(location.hash.match(/k=([A-Za-z0-9_\-]+)/)||[])[1]||'',E={text:{},contact:{},hours:{},photo:{},menu:{},cat:{},add:[],newdish:[],radd:[],rdel:{}},TR=false,RN={before:'',after:''},sending=false,sent=false;
+var D=null,TOKEN=(location.hash.match(/k=([A-Za-z0-9_\-]+)/)||[])[1]||'',E={text:{},contact:{},hours:{},photo:{},menu:{},cat:{},add:[],newdish:[],radd:[],rdel:{},w:{}},TR=false,RN={before:'',after:''},sending=false,sent=false;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function main(h){$('#main').innerHTML=h}
 function fail(t){main('<div class="msg err" role="alert">'+t+'</div>');$('#bar').hidden=true}
 
-fetch('edit-data.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d;start()}).catch(function(){fail('We could not load your website details. Please check your internet and open the link again.')});
+fetch('edit-data.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d;start();pendingCheck()}).catch(function(){fail('We could not load your website details. Please check your internet and open the link again.')});
 
 function start(){
   document.title='Update '+D.name; $('#shopName').textContent='Update '+D.name;$('#logo').textContent=(D.name||'?').trim().charAt(0).toUpperCase();
   if(!TOKEN){fail('This link is not complete. Please open the full private link we sent you, or ask us to send it again.');return}
   var L=D.limits,T=D.text,C=D.contact,H=D.hours,h='';TR=D.kind==='trainer';if(TR){document.body.classList.add('tr');document.documentElement.style.setProperty('--acc',D.accent||'#4cff7a');document.documentElement.style.setProperty('--acc-ink',D.accent_ink||'#0b0b0c')}
-  if(D.trial){var tl=D.trial.left;h+='<div class="trialbar'+(tl?'':' out')+'" role="status">'+(tl?'<b>Free changes left: '+tl+' of '+D.trial.limit+'.</b> Change as many things as you like, then press Send. One Send uses one free change.':'<b>You have used all '+D.trial.limit+' free changes.</b> To keep changing your website, please message the person who sent you this link.')+'</div>'}
+  if(D.trial&&D.trial.paid){var pl=D.trial.left;h+='<div class="trialbar'+(pl?'':' out')+'" role="status">'+(pl?'<b>Updates left: '+pl+' of '+D.trial.limit+'.</b> Change as many things as you like, then press Send. One Send uses one update.':'<b>You have used all '+D.trial.limit+' included updates.</b> To keep changing your website, please message the person who sent you this link.')+'</div>'}
+  else if(D.trial){var tl=D.trial.left;h+='<div class="trialbar'+(tl?'':' out')+'" role="status">'+(tl?'<b>Free changes left: '+tl+' of '+D.trial.limit+'.</b> Change as many things as you like, then press Send. One Send uses one free change.':'<b>You have used all '+D.trial.limit+' free changes.</b> To keep changing your website, please message the person who sent you this link.')+'</div>'}
   h+='<div class="jump"><a href="#s-text">Text</a><a href="#s-hero">Main photos</a><a href="#s-menu">Menu</a><a href="#s-gal">Gallery</a><a href="#s-ann">Announcement</a><a href="#s-cl">Closing days</a><a href="#s-lk">Links</a></div><div class="card" id="s-text"><h2>Main text</h2><p class="sub">The words at the top of your website. To make one word stand out, put <b>*stars*</b> around it, like <b>Good *coffee*, all day.</b></p>'
-   +(TR?fld('text','h1','Big headline <span class="hint">(your name, or a short promise)</span>',T.h1,L.h1)+fld('text','sub','Line under the headline',T.sub,L.sub)+fld('text','intro_p','About you',T.intro_p,L.intro_p,true):fld('text','h1','Main headline',T.h1,L.h1)+fld('text','sub','Sub headline',T.sub,L.sub)+fld('text','intro_h2','Intro heading',T.intro_h2,L.intro_h2)+fld('text','intro_p','About your café',T.intro_p,L.intro_p,true))+'</div>';
+   +(TR?fld('text','h1','Big headline <span class="hint">(your name, or a short promise)</span>',T.h1,L.h1)+fld('text','sub','Line under the headline',T.sub,L.sub):fld('text','h1','Main headline',T.h1,L.h1)+fld('text','sub','Sub headline',T.sub,L.sub)+fld('text','intro_h2','Intro heading',T.intro_h2,L.intro_h2)+fld('text','intro_p','About your café',T.intro_p,L.intro_p,true))+'</div>';
   h+='<div class="card" id="s-contact"><h2>Contact</h2><p class="sub">How customers find and reach you.</p>'
    +fld('contact','address1','Address line 1',C.address1,L.address1)+fld('contact','address2','Address line 2 (town)',C.address2,L.address2)
    +fld('contact','phones','Phone numbers <span class="hint">(separate with a comma)</span>',C.phones,L.phones,false,'tel')
@@ -99,20 +104,20 @@ function start(){
    +'<div class="row"><div><label for="su_open">Sunday opens</label><input type="time" id="su_open" data-h="su_open" value="'+esc(H.su_open)+'"></div><div><label for="su_close">closes</label><input type="time" id="su_close" data-h="su_close" value="'+esc(H.su_close)+'"></div></div>'
    +'<label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" id="su_closed" data-h="su_closed" style="width:24px;height:24px"'+(H.su_closed?' checked':'')+'> We are closed on Sundays</label></div>';
   h+='<div class="card" id="s-hero"><h2>Main photos</h2><p class="sub">The big pictures at the top. Tap <b>Change</b> to pick a new one from your phone.</p><div class="grid" id="heroG"></div></div>';
-  if(TR)h+=trCards();
+  if(TR)h+=trAboutCard()+trWordsCard()+trCards();
   h+='<div class="card" id="s-menu"><h2>Menu</h2><p class="sub">Your dishes and drinks. Change a name, a short description or the photo, or add a new one.</p><p class="warn" id="nameWarn" hidden></p><div id="menuG"></div><button class="sec" id="addDish" type="button">+ Add a dish</button></div>';
-  h+='<div class="card" id="s-gal"><h2>Gallery</h2><p class="sub">More photos from your café. Remove ones you do not like, add new ones, and choose which group each photo shows under (Food, Drinks or The space).</p><div class="grid" id="galG"></div><div style="margin-top:12px"><button class="sec" id="addPh" type="button">+ Add photos</button></div></div>';
+  h+='<div class="card" id="s-gal"><h2>Gallery</h2><p class="sub">'+(TR?'More photos for your website. Remove ones you do not like, add new ones, and choose which group each photo shows under (Training, Nutrition or Life).':'More photos from your café. Remove ones you do not like, add new ones, and choose which group each photo shows under (Food, Drinks or The space).')+'</p><div class="grid" id="galG"></div><div style="margin-top:12px"><button class="sec" id="addPh" type="button">+ Add photos</button></div></div>';
   h+=xcards();
   h+='<div class="card"><h2>Message to us <span class="hint">(optional)</span></h2><label for="note" class="hint">Anything we should know?</label><textarea id="note" data-max="300" placeholder="For example: please use my new logo colours"></textarea></div>';
   h+='<input type="file" id="pick" accept="image/*" hidden><input type="file" id="pickMany" accept="image/*" multiple hidden>';
   main(h); $('#bar').hidden=false;
-  if(TR){['#s-contact','#s-hours','#s-menu','#s-cl','#s-lk'].forEach(function(s){var e=$(s);if(e)e.hidden=true});var j=$('.jump');if(j)j.innerHTML='<a href="#s-text">Text</a><a href="#s-hero">Main photo</a><a href="#s-res">Client results</a><a href="#s-gal">Gallery</a><a href="#s-vid">Videos</a><a href="#s-tl">Links</a>';trBind()}
+  if(TR){['#s-contact','#s-hours','#s-menu','#s-cl','#s-lk'].forEach(function(s){var e=$(s);if(e)e.hidden=true});trBind();trArrange()}
   $$('[data-f]').forEach(function(e){e.addEventListener('input',onField)});$$('[data-h]').forEach(function(e){e.addEventListener('input',onHours);e.addEventListener('change',onHours)});
   $('#addDish').onclick=function(){E.newdish.push({name:'',desc:'',image:''});drawMenu()};
   $('#addPh').onclick=function(){pickMany(function(arr){arr.forEach(function(x){if(E.add.length<D.limits.photos)E.add.push({d:x,cat:'space'})});drawGal();update()})};
   $$('[data-g],[data-lk],[data-vd]').forEach(function(e){e.addEventListener('input',update);e.addEventListener('change',update)});$('#addCl').onclick=function(){CL.push({d:'',n:''});drawCl()};drawCl();
   pvInit();
-  $('#send').onclick=send; drawHero();drawMenu();drawGal();update();
+  $('#send').onclick=send; drawHero();drawMenu();drawGal();if(TR)drawAbout();update();
   window.addEventListener('beforeunload',function(e){if(!sent&&count()){e.preventDefault();e.returnValue=''}});
 }
 
@@ -139,8 +144,64 @@ function xbuild(ch){var t=($('#bn_t').value||'').trim(),u=$('#bn_u').value||'',B
   if(TR)trBuild(ch);
   var vs=$$('[data-vd]');if(vs.length){var on=vs.filter(function(e){return e.checked}).map(function(e){return e.dataset.vd}),was=D.videos.filter(function(v){return v.use}).map(function(v){return v.file});if(on.slice().sort().join('|')!==was.slice().sort().join('|'))ch.push({kind:'video',files:on})}}
 /* ---- personal-trainer cards: client results (before / after) and social links; each card shows the pictures it changes ---- */
-var TLS=[['tiktok','TikTok','@name'],['facebook','Facebook','name or link'],['youtube','YouTube','@name'],['x','X (Twitter)','@name'],['linkedin','LinkedIn','name or link'],['reviews','Google reviews','https://g.page/...'],['booking','Booking link','https://calendly.com/...'],['email','Email','you@example.com']];
+var TLS=[['buy','Purchase link (opens after the visitor books a time)','https://...'],['tiktok','TikTok','@name'],['facebook','Facebook','name or link'],['youtube','YouTube','@name'],['x','X (Twitter)','@name'],['linkedin','LinkedIn','name or link'],['reviews','Google reviews','https://g.page/...'],['booking','Booking calendar link (Google appointment page or Calendly)','https://calendar.google.com/...'],['email','Email','you@example.com']];
+/* the About section: its own small label, heading, text and photo (changing a main photo does not change it) */
+function trAboutCard(){var L=D.limits,T=D.text;
+  return '<div class="card" id="s-about"><h2>About section</h2><p class="sub">The part of your website that tells people who you are. To make one word stand out, put <b>*stars*</b> around it, like <b>Training built around *you*.</b></p>'
+   +fld('text','about_eyebrow','Small label above the heading <span class="hint">(for example: About)</span>',T.about_eyebrow||'',L.about_eyebrow||24)
+   +fld('text','about_h2','Heading',T.about_h2||'',L.about_h2||60)
+   +fld('text','intro_p','About you <span class="hint">(your story, how you coach, who you help)</span>',T.intro_p,L.intro_p,true)
+   +(D.about?'<label>Photo</label><div class="grid" id="aboutG"></div>':'')+'</div>'}
+function drawAbout(){var g=$('#aboutG');if(!g||!D.about)return;var s=D.about.slot,st=E.photo[s]||{};
+  g.innerHTML='<div class="ph'+(st.image?' new':'')+'" data-s="'+esc(s)+'"><img src="'+esc(st.image||D.about.img)+'" alt="">'+(st.image?'<div class="tag">New photo</div>':'')
+   +'<div class="b">'+(st.image?'<button class="sec sm" data-a="undo" type="button">Undo</button>':'')+'<button class="sec sm" data-a="chg" type="button">Change</button></div></div>';
+  bindPh(g)}
+/* every other heading, line and button of the website, grouped like the website; plus the lists (programs, what you get, steps, questions) */
+var WG=[['Top of the page',['tag','apply_cta','cta_second','find','hl1_t','hl1_p']],['Programs',['programs_eyebrow','programs_h2'],'programs',['programs_note','consult_cta']],['What you get',['included_eyebrow','included_h2','included_note'],'included'],
+  ['How it works',['process_eyebrow','process_h2'],'process'],['Videos',['reels_eyebrow','reels_h2','reels_p']],['Client results',['results_eyebrow','results_h2','results_note']],['Testimonials',['testimonials_eyebrow','testimonials_h2'],'testimonials'],['Gallery',['gallery_eyebrow','gallery_h2']],
+  ['Contact',['contact_eyebrow','contact_h2','contact_p','book']],['Questions (FAQ)',['faq_eyebrow','faq_h2'],'faq']];
+var LS={};
+/* one card per website section, in the website's order; headings for the top, results and gallery go inside the cards that already exist for them */
+var WCARD={'Testimonials':['s-w-testimonials','Testimonials','What your clients say about you. <b>Only add words a client really said and agreed to share.</b> Each one needs a name and their words. Until you add one, the website shows cards marked <b>Example</b> (or no section).'],
+  'Programs':['s-w-programs','Programs','Your coaching programs section: the heading and each program.'],'What you get':['s-w-included','What you get','The list of things a client receives.'],
+  'How it works':['s-w-process','How it works','The steps a new client goes through.'],'Videos':['s-w-videos','Videos section','The words above your videos.'],
+  'Contact':['s-w-contact','Contact section','The last part of the page, where people apply or message you.'],'Questions (FAQ)':['s-w-faq','Questions (FAQ)','Common questions and your answers.']};
+function wgFields(g){var W=D.words,one=function(k){var l=W.labels[k].replace(/^[^:]+: /,'');return fld('w',k,esc(l.charAt(0).toUpperCase()+l.slice(1)),W.w[k],W.max[k],W.max[k]>=200)};
+  return g[1].map(one).join('')+(g[2]?'<div class="wl" data-list="'+g[2]+'"></div>':'')+(g[3]?g[3].map(one).join(''):'')}
+function trWordsCard(){var W=D.words;if(!W)return '';D.w=W.w;LS=JSON.parse(JSON.stringify(W.lists));
+  return WG.filter(function(g){return WCARD[g[0]]}).map(function(g){var c=WCARD[g[0]];return '<div class="card" id="'+c[0]+'" data-wg="'+esc(g[0])+'"><h2>'+c[1]+'</h2><p class="sub">'+c[2]+' In a heading, put <b>*stars*</b> around one word to make it stand out. Leave a box empty to go back to the standard words.</p>'+wgFields(g)+'</div>'}).join('')}
+function trArrange(){
+  if(D.words)[['Top of the page','#s-text'],['Client results','#s-res'],['Gallery','#s-gal']].forEach(function(x){var c=$(x[1]),g=WG.filter(function(y){return y[0]===x[0]})[0];if(!c||!g)return;
+    var box=document.createElement('div');box.innerHTML=wgFields(g);var at=c.querySelector('.sub').nextSibling;while(box.firstChild)c.insertBefore(box.firstChild,at)});
+  var t=$('#s-text h2');if(t)t.textContent='Top of the page';var v=$('#s-vid h2');if(v)v.textContent='Which videos show';
+  var note=$('#note').closest('.card');
+  ['s-text','s-hero','s-about','s-w-programs','s-w-included','s-w-process','s-w-videos','s-vid','s-vup','s-res','s-w-testimonials','s-gal','s-w-contact','s-tl','s-w-faq','s-ann'].forEach(function(id){var c=$('#'+id);if(c)note.parentNode.insertBefore(c,note)});
+  var j=$('.jump');if(j)j.innerHTML=[['s-text','Top of page'],['s-hero','Main photo'],['s-about','About'],['s-w-programs','Programs'],['s-w-included','What you get'],['s-w-process','How it works'],['s-w-videos','Videos'],['s-res','Client results'],['s-w-testimonials','Testimonials'],['s-gal','Gallery'],['s-w-contact','Contact'],['s-tl','Links'],['s-w-faq','FAQ'],['s-ann','Announcement']]
+    .filter(function(x){return $('#'+x[0])}).map(function(x){return '<a href="#'+x[0]+'">'+x[1]+'</a>'}).join('')}
+var LDEF={testimonials:['Testimonial','title','text','Client name or first name','What they said'],programs:['Program','title','text','Name of the program','What it is, in one or two lines'],process:['Step','title','text','Step name','What happens in this step'],faq:['Question','q','a','The question','The answer']};
+function drawList(name){var box=$('[data-list="'+name+'"]');if(!box)return;var M=D.words.lmax[name],it=LS[name],h='';
+  if(name==='testimonials'){h=it.map(function(x,i){var pic=x.image||x.img||'',t=function(p,l,max){return '<label for="li_'+name+i+p+'">'+l+'</label><input type="text" id="li_'+name+i+p+'" data-li="'+name+'" data-i="'+i+'" data-p="'+p+'" data-max="'+max+'" value="'+esc(x[p]||'')+'" autocomplete="off">'};
+      return '<div class="wrow"><b>Testimonial '+(i+1)+'</b><div style="display:flex;gap:12px;align-items:center;margin:10px 0">'+(pic?'<img src="'+esc(pic)+'" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover">':'<span style="width:64px;height:64px;border-radius:50%;border:1px dashed var(--line);display:grid;place-items:center;flex:none" class="hint">no photo</span>')
+        +'<button class="sec sm" type="button" data-tp="'+i+'">'+(pic?'Change photo':'Add their photo')+'</button>'+(pic?'<button class="sec sm" type="button" data-tx="'+i+'">Remove photo</button>':'')+'</div>'
+        +t('title','Client name or first name',M[1])+t('role','Line under the name <span class="hint">(optional, for example: Online coaching)</span>',40)
+        +'<label for="li_'+name+i+'b">What they said</label><textarea id="li_'+name+i+'b" data-li="'+name+'" data-i="'+i+'" data-p="text" data-max="'+M[2]+'" rows="3">'+esc(x.text)+'</textarea>'
+        +'<div><button class="sec sm" type="button" data-lx="'+name+'" data-i="'+i+'">Remove testimonial</button></div></div>'}).join('')}
+  else if(name==='included'){h=it.map(function(x,i){return '<div class="wrow"><label for="li_'+name+i+'">Line '+(i+1)+'</label><input type="text" id="li_'+name+i+'" data-li="'+name+'" data-i="'+i+'" data-max="'+M[1]+'" value="'+esc(x)+'" autocomplete="off"><button class="sec sm" type="button" data-lx="'+name+'" data-i="'+i+'">Remove</button></div>'}).join('')}
+  else{var d=LDEF[name];h=it.map(function(x,i){return '<div class="wrow"><b>'+d[0]+' '+(i+1)+'</b><label for="li_'+name+i+'a">'+d[3]+'</label><input type="text" id="li_'+name+i+'a" data-li="'+name+'" data-i="'+i+'" data-p="'+d[1]+'" data-max="'+M[1]+'" value="'+esc(x[d[1]])+'" autocomplete="off">'
+    +'<label for="li_'+name+i+'b">'+d[4]+'</label><textarea id="li_'+name+i+'b" data-li="'+name+'" data-i="'+i+'" data-p="'+d[2]+'" data-max="'+M[2]+'" rows="2">'+esc(x[d[2]])+'</textarea><button class="sec sm" type="button" data-lx="'+name+'" data-i="'+i+'">Remove</button></div>'}).join('')}
+  if(it.length<M[0])h+='<button class="sec sm" type="button" data-la="'+name+'">+ Add '+(name==='included'?'a line':LDEF[name][0].toLowerCase())+'</button>';
+  box.innerHTML=h;
+  $$('[data-li]',box).forEach(function(e){e.addEventListener('input',function(){var i=+e.dataset.i;if(e.dataset.p)LS[name][i][e.dataset.p]=e.value;else LS[name][i]=e.value;e.classList.toggle('chg',JSON.stringify(LS[name])!==JSON.stringify(D.words.lists[name]));update()})});
+  $$('[data-tp]',box).forEach(function(b){b.onclick=function(){pickOne(function(d){LS[name][+b.dataset.tp].image=d;drawList(name);update()})}});
+  $$('[data-tx]',box).forEach(function(b){b.onclick=function(){var x=LS[name][+b.dataset.tx];delete x.image;x.photo='';x.img='';drawList(name);update()}});
+  $$('[data-lx]',box).forEach(function(b){b.onclick=function(){LS[name].splice(+b.dataset.i,1);drawList(name);update()}});
+  $$('[data-la]',box).forEach(function(b){b.onclick=function(){var d=LDEF[name];LS[name].push(name==='included'?'':(function(){var o={};o[d[1]]='';o[d[2]]='';if(name==='testimonials'){o.role='';o.photo='';o.img=''}return o})());drawList(name);update()}})}
+function wordsBuild(ch){if(!D.words)return;var o={kind:'words',words:{}},n=0;Object.keys(E.w).forEach(function(k){o.words[k]=E.w[k];n++});
+  ['programs','included','process','faq','testimonials'].forEach(function(name){var cur=LS[name].map(function(x){return typeof x==='string'?x.trim():(function(){var y={};Object.keys(x).forEach(function(p){y[p]=String(x[p]||'').trim()});return y})()});
+    if(JSON.stringify(cur)!==JSON.stringify(D.words.lists[name])){o[name]=cur;n++}});
+  if(n)ch.push(o)}
 function trCards(){var L=D.limits,h='';
+  if(D.results_hidden)return h;
   h+='<div class="card" id="s-res"><h2>Client results</h2><p class="sub">Before and after photos of a client, with a short story. <b>Only add photos your client agreed to share.</b> Up to '+L.results+' results.</p><div id="resG"></div>'
    +'<div class="resnew"><h3 style="margin:14px 0 8px;font-size:17px">Add a result</h3><div class="grid rpair"><div class="ph rp" data-rp="before"><div class="rph">Before photo<br><span class="hint">tap to choose</span></div></div><div class="ph rp" data-rp="after"><div class="rph">After photo<br><span class="hint">tap to choose</span></div></div></div>'
    +'<label for="rs_n">Client name or first name <span class="hint">(optional)</span></label><input type="text" id="rs_n" data-max="'+L.result_name+'" autocomplete="off">'
@@ -159,17 +220,64 @@ function drawRes(){var g=$('#resG');if(!g)return;var L=D.limits;
   $$('[data-ru]',g).forEach(function(b){b.onclick=function(){E.radd.splice(+b.dataset.ru,1);drawRes();update()}});
   var full=(D.results||[]).length-Object.keys(E.rdel).length+E.radd.length>=L.results,nw=$('.resnew');if(nw)nw.hidden=full}
 function drawPair(){['before','after'].forEach(function(k){var c=$('[data-rp="'+k+'"]');if(!c)return;c.innerHTML=RN[k]?'<img src="'+RN[k]+'" alt=""><div class="tag">'+(k==='before'?'Before':'After')+'</div>':'<div class="rph">'+(k==='before'?'Before':'After')+' photo<br><span class="hint">tap to choose</span></div>'})}
-function trVidCard(){var t=D.trial;return '<div class="card" id="s-vup"><h2>New videos '+(t?'<span class="hint">(opens after payment)</span>':'')+'</h2>'+(t?'<p class="sub">&#128274; Uploading new videos opens after payment. Until then you can choose which of your Instagram videos show (the Videos card above).</p>':'<p class="sub">Want a new video on your website? Write it in the message at the bottom (or send it to us) and we add it for you.</p>')+'</div>'}
+function trVidCard(){var t=D.trial;if(t&&!t.paid)return '<div class="card" id="s-vup"><h2>New videos <span class="hint">(opens after payment)</span></h2><p class="sub">&#128274; Uploading new videos opens after payment. Until then you can choose which of your Instagram videos show (the Videos card above).</p></div>';
+  return '<div class="card" id="s-vup"><h2>New videos</h2>'
+   +'<p class="sub">Add the videos you want on your website. <b>MP4 or MOV, up to 300 MB each.</b> You do not need to make them small: our Axiom Global team makes them fast for you, free, and then adds them to your website.</p>'
+   +'<input type="file" id="vuPick" accept="video/*" multiple hidden>'
+   +'<button class="sec" id="vuAdd" type="button">+ Add videos</button>'
+   +'<ul class="vul" id="vuList" aria-label="Your videos"></ul>'
+   +'<div class="vsum" id="vuSum" role="status" aria-live="polite"></div>'
+   +'<button id="vuGo" type="button" disabled>Send videos</button></div>'}
+function vuBind(){var go=$('#vuGo');if(!go)return;
+  var CH=3*1024*1024,MAX=300*1048576,V=[],busy=false,KEY='vup_'+D.site,uid=0;
+  function mb(n){return n>=1048576?(Math.round(n/104857.6)/10)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+  function store(){try{localStorage.setItem(KEY,JSON.stringify(V.filter(function(v){return v.st==='done'}).map(function(v){return{name:v.name,size:v.size,fid:v.fid}})))}catch(e){}}
+  try{JSON.parse(localStorage.getItem(KEY)||'[]').forEach(function(x){if(x&&x.fid)V.push({id:++uid,name:x.name,size:x.size,fid:x.fid,st:'done'})})}catch(e){}
+  function sendable(){return V.filter(function(v){return v.file&&(v.st==='ready'||(v.st==='err'&&!v.bad))})}
+  function say(m){$('#vuSum').textContent=m||''}
+  function draw(){var ul=$('#vuList');
+    ul.innerHTML=V.length?V.map(function(v){
+      var s=v.st==='done'?'Sent. We will add it to your website.':v.st==='up'?'Sending… '+v.pct+'%':v.st==='err'?v.msg:'Ready to send';
+      return '<li class="vi '+v.st+'" data-id="'+v.id+'"><span class="vp" aria-hidden="true">'+(v.st==='done'?'&#10003;':'&#9654;')+'</span><div class="vt"><b class="vn" title="'+esc(v.name)+'">'+esc(v.name)+'</b><span class="vs'+(v.st==='err'?' err':'')+'">'+mb(v.size)+' &middot; '+esc(s)+'</span>'
+       +(v.st==='up'?'<div class="vbar" role="progressbar" aria-label="Sending '+esc(v.name)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+v.pct+'"><i style="width:'+v.pct+'%"></i></div>':'')+'</div>'
+       +(v.st==='up'?'':'<button class="sec sm" type="button" data-vx="'+v.id+'" aria-label="'+(v.st==='done'?'Delete ':'Remove ')+esc(v.name)+'">'+(v.st==='done'?'Delete':'Remove')+'</button>')+'</li>'}).join(''):'<li class="vempty">No videos added yet.</li>';
+    var n=sendable().length;go.disabled=busy||!n;go.textContent=busy?'Sending…':n?'Send '+n+' video'+(n>1?'s':''):'Send videos';$('#vuAdd').disabled=busy}
+  function find(id){return V.filter(function(v){return v.id==id})[0]}
+  $('#vuList').onclick=function(e){var b=e.target.closest('[data-vx]');if(!b)return;var v=find(b.dataset.vx);if(!v)return;
+    if(v.st!=='done'){V.splice(V.indexOf(v),1);say('');draw();return}
+    if(!confirm('Delete this video? We will not add it to your website.'))return;b.disabled=true;
+    post(JSON.stringify({action:'vdel',site:D.site,fid:v.fid})).then(function(){V.splice(V.indexOf(v),1);store();say('Deleted.');draw()},function(){say('Sorry, we could not delete it. Please try again.');draw()})};
+  function add(files){[].slice.call(files).forEach(function(f){var v={id:++uid,name:f.name,size:f.size,file:f,st:'ready',pct:0};
+    if(!/^video\//.test(f.type)&&!/\.(mp4|mov|m4v|webm|mkv|avi)$/i.test(f.name)){v.st='err';v.bad=1;v.msg='This is not a video file.'}
+    else if(f.size>MAX){v.st='err';v.bad=1;v.msg='Too big. Videos can be up to 300 MB each.'}
+    else if(!f.size){v.st='err';v.bad=1;v.msg='This file is empty.'}
+    V.push(v)});say('');draw()}
+  $('#vuAdd').onclick=function(){$('#vuPick').value='';$('#vuPick').click()};
+  $('#vuPick').onchange=function(){add(this.files)};
+  var card=$('#s-vup');card.addEventListener('dragover',function(e){if(busy)return;e.preventDefault();card.classList.add('drop')});card.addEventListener('dragleave',function(){card.classList.remove('drop')});
+  card.addEventListener('drop',function(e){e.preventDefault();card.classList.remove('drop');if(!busy&&e.dataTransfer&&e.dataTransfer.files.length)add(e.dataTransfer.files)});
+  function b64(b){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]||'')};r.onerror=no;r.readAsDataURL(b)})}
+  function one(v){var start=0,upid=Math.random().toString(36).slice(2,12)+Date.now().toString(36).slice(-6),f=v.file;
+    function step(){return b64(f.slice(start,Math.min(start+CH,f.size))).then(function(d){var tries=0;
+      function tryit(){return post(JSON.stringify({action:'vup',site:D.site,upid:upid,start:start,size:f.size,name:f.name,mime:f.type,note:($('#note')||{}).value||'',data:d})).then(function(r){return r},function(e){if(e&&!e.net)throw e;if(++tries<3)return tryit();throw e})}
+      return tryit()}).then(function(r){start=Math.min(start+CH,f.size);v.pct=Math.round(start/f.size*100);draw();return r.done?r:step()})}
+    return step()}
+  go.onclick=function(){if(busy)return;var q=sendable();if(!q.length)return;busy=true;var ok=0,bad=0,i=0;
+    window.onbeforeunload=function(){return 'Your videos are still sending.'};
+    q.reduce(function(p,v){return p.then(function(){i++;say('Sending video '+i+' of '+q.length+'. Please keep this page open.');v.st='up';v.pct=0;draw();
+      return one(v).then(function(r){v.st='done';v.fid=r.fid||'';v.file=null;ok++;store()},function(e){v.st='err';v.msg='Not sent: '+(e&&e.message||'error')+'. Press Send to try again.';bad++});})},Promise.resolve())
+     .then(function(){busy=false;window.onbeforeunload=null;say(bad?(ok?ok+' sent, ':'')+bad+' not sent. Press Send to try the failed ones again.':'All done. We received your video'+(ok>1?'s':'')+'. Our team will make '+(ok>1?'them':'it')+' fast and add '+(ok>1?'them':'it')+' to your website.');draw()})};
+  draw()}
 function trBind(){var tl=document.createElement('div');tl.innerHTML=trVidCard()+trLinksCard();var vid=$('#s-vid')||$('#s-ann');while(tl.lastChild)vid.parentNode.insertBefore(tl.lastChild,vid.nextSibling);
   var gal=$('#s-gal'),res=$('#s-res');if(gal&&res)res.parentNode.insertBefore(res,gal);
   $$('[data-tl]').forEach(function(e){e.addEventListener('input',update)});
   $$('[data-rp]').forEach(function(c){c.onclick=function(){pickOne(function(d){RN[c.dataset.rp]=d;drawPair()})}});
-  $('#rsAdd').onclick=function(){var m=$('#rsMsg'),nm=$('#rs_n').value.trim(),st=$('#rs_s').value.trim();
+  var ra=$('#rsAdd');if(ra)ra.onclick=function(){var m=$('#rsMsg'),nm=$('#rs_n').value.trim(),st=$('#rs_s').value.trim();
     var bad=!RN.before||!RN.after?'Please choose both photos (before and after).':!$('#rs_ok').checked?'Please tick the box: your client agreed to share these photos.':nm.length>D.limits.result_name?'The name is too long.':st.length>D.limits.result_story?'The story is too long.':'';
     m.hidden=!bad;m.textContent=bad;if(bad)return;
     E.radd.push({before:RN.before,after:RN.after,name:nm,story:st});RN={before:'',after:''};$('#rs_n').value='';$('#rs_s').value='';$('#rs_ok').checked=false;drawPair();drawRes();update()};
-  drawRes()}
-function trBuild(ch){Object.keys(E.rdel).forEach(function(k){ch.push({kind:'result_remove',key:k})});
+  vuBind();drawRes();['programs','included','process','faq','testimonials'].forEach(drawList)}
+function trBuild(ch){wordsBuild(ch);Object.keys(E.rdel).forEach(function(k){ch.push({kind:'result_remove',key:k})});
   E.radd.forEach(function(r){ch.push({kind:'result_add',before:r.before,after:r.after,name:r.name,story:r.story})});
   var lk={},n=0,V=D.tlinks||{};$$('[data-tl]').forEach(function(e){var v=e.value.trim();if(v!==(V[e.dataset.tl]||'')){lk[e.dataset.tl]=v;n++}});if(n)ch.push({kind:'tlinks',links:lk})}
 var GEN=/^(house (plate|special|drink|dish)|dish|drink|item|menu item|special|todo.*)$/i;
@@ -188,6 +296,20 @@ function pvApply(){var f=$('#pvf'),d;try{d=f&&f.contentDocument}catch(e){return}
   var q=function(s){return d.querySelector(s)};
   var set=function(el,v,html){if(!el)return;if(html)el.innerHTML=emh(v);else el.textContent=v};
   set(q('.hero h1'),cur('text','h1'),1);set(q('.hero-sub'),cur('text','sub'));set(q('#intro h2.big'),cur('text','intro_h2'),1);set(q('#intro .intro-copy p'),cur('text','intro_p'));
+  if(TR){set(q('#about .eyebrow'),cur('text','about_eyebrow'));set(q('#about h2.big'),cur('text','about_h2'),1);set(q('#about .t-about-copy p.rv'),cur('text','intro_p'));
+    if(D.words){Object.keys(PVW).forEach(function(k){var v=cur('w',k)||D.w[k];[].forEach.call(d.querySelectorAll(PVW[k]),function(el){if(/_h2$/.test(k))el.innerHTML=emh(v);else el.textContent=v})});
+      var lst=function(sel,html){var el=q(sel);if(el)el.innerHTML=html};
+      var bb=q('#programs .t-book'),bl=cur('w','consult_cta')||D.w.consult_cta;
+      lst('#programs .t-cards',LS.programs.map(function(p,i){return '<article class="t-card in"><span class="t-num">'+('0'+(i+1)).slice(-2)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.text)+'</p>'+(bb?'<button type="button" class="btn t-book" data-book="'+esc(p.title)+'">'+esc(bl)+'</button>':'')+'</article>'}).join(''));
+      lst('#included .t-inc-list',LS.included.map(function(x){return '<li class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>'+esc(x)+'</span></li>'}).join(''));
+      var tt=q('#testimonials .tt'),tq=LS.testimonials.filter(function(x){return x.title&&x.text});
+      if(tt&&tq.length){var pic=function(x){var p=x.image||x.img;return p?'<img src="'+esc(p)+'" alt="">':'<span class="tt-mini">'+esc(x.title.charAt(0).toUpperCase())+'</span>'};
+        var html=tq.map(function(x){return '<figure class="tt-card rv in"><blockquote><p>'+esc(x.text)+'</p></blockquote><figcaption>'+pic(x)+'<span><b>'+esc(x.title)+'</b>'+(x.role?'<small>'+esc(x.role)+'</small>':'')+'</span></figcaption></figure>'}).join('');
+        if(tt.dataset.h!==html){tt.dataset.h=html;tt.classList.remove('tt-demo');tt.innerHTML=html}}
+      lst('#how .t-steps',LS.process.map(function(p,i){return '<li class="in"><span class="t-step-n">'+(i+1)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.text)+'</p></li>'}).join(''));
+      var fl=q('#faq .faq-list');if(fl){if(!fl.dataset.tail){var ds=fl.querySelectorAll('details');fl.dataset.tail=ds.length>D.words.lists.faq.length?ds[ds.length-1].outerHTML:' '}
+        fl.innerHTML=LS.faq.map(function(x){return '<details class="in"><summary>'+esc(x.q)+'</summary><p>'+esc(x.a)+'</p></details>'}).join('')+(fl.dataset.tail.trim()?fl.dataset.tail:'')}}
+    var ai=q('.t-about-photo img');if(ai&&D.about){var as=E.photo[D.about.slot]||{};if(!ai.dataset.orig)ai.dataset.orig=ai.getAttribute('src')||'';ai.src=as.image||ai.dataset.orig;ai.dataset.ab='1'}}
   var bt=($('#bn_t')||{}).value||'',bu=($('#bn_u')||{}).value||'',n=q('#heroNote');
   if(bt.trim()){if(!n){n=d.createElement('p');n.className='hero-note';n.id='heroNote';n.innerHTML='<span></span>';var hi=q('.hero-in');if(hi)hi.insertBefore(n,hi.firstChild)}
     if(n){n.firstChild.textContent=bt.trim();n.hidden=false}}else if(n)n.hidden=true;
@@ -196,10 +318,17 @@ function pvApply(){var f=$('#pvf'),d;try{d=f&&f.contentDocument}catch(e){return}
     if(h3)h3.textContent=e.name!==undefined?e.name:m.name;if(p)p.textContent=e.desc!==undefined?e.desc:m.desc;
     if(pr){if(!pe&&h3){pe=d.createElement('span');pe.className='price';h3.parentNode.insertBefore(pe,h3.nextSibling)}if(pe){pe.textContent=pr;pe.style.display=''}}else if(pe)pe.style.display='none';
     if(!im.dataset.orig)im.dataset.orig=im.getAttribute('src');if(e.image){im.removeAttribute('srcset');im.src=e.image}else if(im.dataset.orig&&im.getAttribute('src')!==im.dataset.orig)im.src=im.dataset.orig});
-  D.hero.concat(D.gallery).forEach(function(it){var st=E.photo[it.slot]||{};[].forEach.call(d.querySelectorAll('img[src$="'+it.img+'"],img[data-src$="'+it.img+'"]'),function(im){
+  D.hero.concat(D.gallery).forEach(function(it){var st=E.photo[it.slot]||{};[].forEach.call(d.querySelectorAll('img[src$="'+it.img+'"],img[data-src$="'+it.img+'"]'),function(im){if(im.dataset.ab)return;
     if(!im.dataset.orig)im.dataset.orig=im.getAttribute('src')||'';if(st.image){im.removeAttribute('srcset');im.src=st.image}else if(im.dataset.orig&&im.getAttribute('src')!==im.dataset.orig)im.src=im.dataset.orig;im.style.opacity=st.remove?'.12':''})})}
-var PVMAP={'s-text':'.hero','s-hero':'.hero','s-ann':'.hero','s-menu':'#menu','s-gal':'#gallery','s-contact':'#visit','s-hours':'#visit','s-cl':'#visit','s-lk':'.ftr'};
-function pvScroll(e){var c=e.target.closest&&e.target.closest('.card[id]');if(!c||PV.last===c.id)return;PV.last=c.id;var f=$('#pvf'),d;try{d=f.contentDocument}catch(x){return}var t=d&&d.querySelector(PVMAP[c.id]);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
+var PVMAP={'s-text':'.hero','s-hero':'.hero','s-about':'#about','s-vid':'#pour','s-vup':'#pour','s-tl':'#contact','s-ann':'.hero','s-menu':'#menu','s-gal':'#gallery','s-contact':'#visit','s-hours':'#visit','s-cl':'#visit','s-lk':'.ftr'};
+var PVW={hl1_t:'#highlights b',hl1_p:'#highlights span',consult_cta:'#programs .t-book,#bkTitle',testimonials_eyebrow:'#testimonials .eyebrow',testimonials_h2:'#testimonials h2.big',tag:'.logo span',apply_cta:'.hero-cta a[data-cta],#included a[data-cta],#contact a[data-cta]',cta_second:'.hero-cta .btn-ghost',find:'.hdr-cta',
+  programs_eyebrow:'#programs .eyebrow',programs_h2:'#programs h2.big',programs_note:'#programs .trust-note',included_eyebrow:'#included .eyebrow',included_h2:'#included h2.big',included_note:'#included .trust-note',
+  process_eyebrow:'#how .eyebrow',process_h2:'#how h2.big',reels_eyebrow:'#pour .eyebrow',reels_h2:'#pour h2.big',reels_p:'#pour .pour-copy > p.rv',results_eyebrow:'#results .eyebrow',results_h2:'#results h2.big',
+  gallery_eyebrow:'#gallery .eyebrow',gallery_h2:'#gallery h2.big',contact_eyebrow:'#contact .eyebrow',contact_h2:'#contact h2.big',contact_p:'#contact .t-contact-in > p.rv',book:'#contact a[target][href^="http"].btn-ghost:not([href*="instagram"])',faq_eyebrow:'#faq .eyebrow',faq_h2:'#faq h2.big'};
+var WGSEL={'Testimonials':'#testimonials','Top of the page':'.hero','Programs':'#programs','What you get':'#included','How it works':'#how','Videos':'#pour','Client results':'#results','Gallery':'#gallery','Contact':'#contact','Questions (FAQ)':'#faq'};
+function pvScroll(e){var c=e.target.closest&&e.target.closest('.card[id]');if(!c)return;var key=c.id,sel=PVMAP[c.id];
+  var w=c.dataset.wg||{'s-res':'Client results','s-gal':'Gallery'}[c.id];if(w&&WGSEL[w])sel=WGSEL[w];
+  if(PV.last===key)return;PV.last=key;var f=$('#pvf'),d;try{d=f.contentDocument}catch(x){return}var t=d&&sel&&d.querySelector(sel);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
 function pvInit(){var f=$('#pvf');f.onload=function(){PV.ready=true;try{var d=f.contentDocument,st=d.createElement('style');st.textContent='html{scrollbar-width:none}::-webkit-scrollbar{display:none}';d.head.appendChild(st)}catch(e){}pvApply()};f.src='./?pv='+Date.now();
   $$('#pvMode button').forEach(function(b){b.onclick=function(){PV.mode=b.dataset.m;pvLayout()}});
   $('#pvOpen').onclick=function(){$('#pv').classList.add('open');pvLayout();pvApply()};$('#pvClose').onclick=function(){$('#pv').classList.remove('open')};
@@ -230,7 +359,7 @@ function drawGal(){var g=$('#galG');g.innerHTML=D.gallery.map(function(h){var cu
   bindPh(g);$$('[data-x]',g).forEach(function(b){b.onclick=function(){E.add.splice(+b.dataset.x,1);drawGal();update()}})}
 function bindPh(g){$$('.ph[data-s]',g).forEach(function(c){var s=c.dataset.s;$$('[data-a]',c).forEach(function(b){b.onclick=function(){var a=b.dataset.a;
   if(a==='chg')pickOne(function(d){E.photo[s]={image:d};redraw();update()});else if(a==='rm'){E.photo[s]={remove:true};redraw();update()}else{delete E.photo[s];redraw();update()}}})})}
-function redraw(){drawHero();drawGal()}
+function redraw(){drawHero();drawGal();if(TR)drawAbout()}
 
 /* ---- menu ---- */
 function drawMenu(){var g=$('#menuG');
@@ -251,9 +380,16 @@ function cleanM(s){var e=E.menu[s];if(e&&!Object.keys(e).length)delete E.menu[s]
 /* ---- after sending: wait until the website really shows the change ---- */
 /* unsure = the browser could not read Google's answer (some browsers block the answer's address, script.googleusercontent.com,
    although the request itself arrived). Then we confirm by watching the website itself, and offer Send again only if nothing changes. */
-function thanks(unsure){sent=true;$('#bar').hidden=true;
+function thanks(unsure){sent=true;try{localStorage.setItem('pend_'+D.site,JSON.stringify({rev:D.rev,t:Date.now()}))}catch(e){}$('#bar').hidden=true;
   main('<div class="card big" role="status" aria-live="polite"><h2>'+(unsure?'Sent!':'Thank you!')+'</h2><p id="live">'+(unsure?'Your changes were sent. We are checking that they arrived&hellip;':'We received your changes. Your website is updating&hellip;')+'</p><p class="small" id="liveSub">This usually takes less than a minute. You can keep this page open.</p><div id="liveBtns"><button type="button" class="sec" onclick="location.reload()">Make another change</button></div></div>');
   watchLive(unsure)}
+/* a change was sent a moment ago and is not live yet: say so (the page would show the old version), and refresh by itself when it is live */
+function pendingCheck(){var p=null,K='pend_'+D.site;try{p=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+  if(!p)return;if(p.rev!==D.rev||Date.now()-p.t>30*60000){try{localStorage.removeItem(K)}catch(e){}return}
+  var m=$('#main');if(!m)return;var b=document.createElement('div');b.className='msg ok';b.id='pend';b.setAttribute('role','status');
+  b.innerHTML='<b>Your last change is being published.</b> This page still shows the old version until it is done. It usually takes 1 to 3 minutes and this page refreshes by itself. Please do not send the change again.';m.insertBefore(b,m.firstChild);
+  (function poll(){if(Date.now()-p.t>30*60000)return;fetch('edit-data.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+    if(d.rev&&d.rev!==p.rev){try{localStorage.removeItem(K)}catch(e){}b.innerHTML='<b>Done!</b> Your change is live. Updating this page&hellip;';setTimeout(function(){location.reload()},900)}else setTimeout(poll,5000)}).catch(function(){setTimeout(poll,7000)})})()}
 function watchLive(unsure){var t0=Date.now(),rev=D.rev;function again(){
   if(Date.now()-t0>(unsure?180000:240000)){
     if(!unsure){$('#live').textContent='We received your changes.';$('#liveSub').textContent='They are taking a little longer than usual. They will appear on your website soon.';return}
@@ -262,7 +398,7 @@ function watchLive(unsure){var t0=Date.now(),rev=D.rev;function again(){
     $('#resend').onclick=function(){var r=$('#resend');r.disabled=true;r.textContent='Sending…';post(LAST).then(function(){$('#live').innerHTML='<b>Received.</b> Thank you!';$('#liveSub').textContent='Your website will show the change soon.';r.remove()},function(e){r.disabled=false;r.textContent='Send again';if(e&&e.net){$('#liveSub').textContent='Still no answer from the internet. Please check your connection and try again.'}else{$('#liveSub').textContent=(e&&e.message)||'Please try again.'}})};
     return}
   fetch('edit-data.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
-    if(d.rev&&d.rev!==rev){$('#live').innerHTML='<b>Done!</b> Your website is updated.';$('#liveSub').textContent='Open your website to see the change (refresh the page if you do not see it yet).'+(d.trial?(d.trial.left?' You have '+d.trial.left+' free change'+(d.trial.left>1?'s':'')+' left.':' That was your last free change.'):'');$('#liveBtns').insertAdjacentHTML('afterbegin','<a class="btn" href="./" style="margin-right:8px">Open my website</a>')}
+    if(d.rev&&d.rev!==rev){try{localStorage.removeItem('pend_'+D.site)}catch(e){}$('#live').innerHTML='<b>Done!</b> Your website is updated.';$('#liveSub').textContent='Open your website to see the change (refresh the page if you do not see it yet).'+(d.trial?(d.trial.left?' You have '+d.trial.left+' free change'+(d.trial.left>1?'s':'')+' left.':' That was your last free change.'):'');$('#liveBtns').insertAdjacentHTML('afterbegin','<a class="btn" href="./" style="margin-right:8px">Open my website</a>')}
     else setTimeout(again,3000)}).catch(function(){setTimeout(again,4000)})}
   setTimeout(again,3000)}
 
@@ -279,7 +415,7 @@ function lens(){var over=0;$$('[data-max]').forEach(function(e){var m=+e.dataset
   if(!x||!x.classList||!x.classList.contains('lenmsg')){x=document.createElement('div');x.className='lenmsg';e.parentNode.insertBefore(x,e.nextSibling)}
   if(n>m){over++;x.className='lenmsg bad';x.textContent='Too long: '+n+' characters. The most that fits nicely is '+m+'. Please make it '+(n-m)+' shorter.';e.classList.add('toolong')}
   else{e.classList.remove('toolong');x.className='lenmsg'+(n>m*.8?' near':'');x.textContent=n>m*.8?n+' of '+m+' characters':''}});return over}
-function update(){var n=count(),o=lens(),b=$('#send');nameWarn();pvSoon();$('#count').textContent=(D.trial&&D.trial.left<=0)?'No free changes left':o?'Some text is too long. Please shorten it.':n?n+' change'+(n>1?'s':'')+' ready':'No changes yet';b.disabled=!n||sending||o>0||!!(D.trial&&D.trial.left<=0)}
+function update(){var n=count(),o=lens(),b=$('#send');nameWarn();pvSoon();$('#count').textContent=(D.trial&&D.trial.left<=0)?(D.trial.paid?'No updates left':'No free changes left'):o?'Some text is too long. Please shorten it.':n?n+' change'+(n>1?'s':'')+' ready':'No changes yet';b.disabled=!n||sending||o>0||!!(D.trial&&D.trial.left<=0)}
 var CID=(Date.now().toString(36)+Math.random().toString(36).slice(2,12)).replace(/[^a-z0-9]/g,'').slice(0,24),LAST='';
 /* one request to the inbox. Rejects with {net:true} when the browser got no readable answer (offline, or the answer was blocked) */
 function post(body){return fetch(D.inbox,{method:'POST',body:body}).then(function(r){return r.json()},function(){var e=new Error('no answer');e.net=true;throw e})

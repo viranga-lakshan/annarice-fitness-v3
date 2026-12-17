@@ -127,4 +127,35 @@
   // hero photo drifts slowly (skipped when the person asked for less motion)
   var hp = document.querySelector('.t-hero-photo img');
   if (hp && document.documentElement.classList.contains('anim')) addEventListener('scroll', function () { if (scrollY < innerHeight) hp.style.transform = 'translateY(' + (scrollY * .12) + 'px) scale(1.06)'; }, { passive: true });
+
+  // book a consultation (step 1: pick a time, step 2: purchase). The calendar is only loaded when the popup is opened.
+  var bk = document.getElementById('book');
+  if (bk && bk.showModal) {
+    var b1 = bk.querySelector('.bk-1'), b2 = bk.querySelector('.bk-2'), li = bk.querySelectorAll('.bk-steps li'), from = null;
+    var step = function (n) { b1.hidden = n !== 1; b2.hidden = n !== 2; li[0].classList.toggle('on', n === 1); li[1].classList.toggle('on', n === 2); };
+    // the calendar is loaded early (when the programs come near, or when a button is about to be pressed), so the popup opens ready
+    var warm = function () { var f = bk.querySelector('iframe[data-src]'); if (!f || f.getAttribute('src')) return; f.addEventListener('load', function () { f.parentNode.classList.add('ready'); }); f.src = f.getAttribute('data-src'); };
+    var near = document.getElementById('programs');
+    if (near && 'IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); setTimeout(warm, 600); } }, { rootMargin: '600px 0px' }).observe(near);
+    ['pointerover', 'touchstart', 'focusin'].forEach(function (ev) { document.addEventListener(ev, function (e) { if (e.target.closest && e.target.closest('[data-book]')) warm(); }, { passive: true }); });
+    // a main button (Book a consultation / Book now) brings the visitor to the three options and points them out
+    document.addEventListener('click', function (e) {
+      var c = e.target.closest && e.target.closest('a[data-cta][href="#programs"]'); if (!c) return;
+      var s = document.getElementById('programs'); if (!s) return;
+      warm(); s.classList.remove('pick'); void s.offsetWidth; s.classList.add('pick'); setTimeout(function () { s.classList.remove('pick'); }, 3200);
+    });
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('[data-book]'); if (!t) return;
+      from = t; bk.querySelector('.bk-prog').textContent = t.getAttribute('data-book'); step(1);
+      var f = bk.querySelector('iframe[data-src]'); warm();
+      bk.showModal();
+    });
+    var did = bk.querySelector('.bk-did'), nx = bk.querySelector('.bk-next');
+    did.addEventListener('change', function () { nx.disabled = !did.checked; });
+    bk.querySelector('.bk-next').addEventListener('click', function () { step(2); b2.focus(); });
+    bk.querySelector('.bk-back').addEventListener('click', function () { step(1); });
+    bk.querySelector('.ap-x').addEventListener('click', function () { bk.close(); });
+    bk.addEventListener('click', function (e) { if (e.target === bk) bk.close(); });
+    bk.addEventListener('close', function () { if (from && from.focus) from.focus(); });
+  }
 })();
