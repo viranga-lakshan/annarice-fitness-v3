@@ -244,3 +244,7 @@ body.trainer .t-hero .scroll-cue{display:none}
 
 /* gallery: 5 photos from the Dec 2026 shoot, three even columns */
 @media(min-width:761px){body.trainer .masonry{columns:3}}
+
+/* testimonial monogram: initials in an angled teal tile (like the buttons) */
+body.trainer .tt-mini.rf-ini{width:56px;height:52px;border-radius:0;background:var(--rf-teal);color:#fff;font-family:Unbounded,sans-serif;font-weight:700;font-size:15px;letter-spacing:.02em;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,8px 100%)}
+body.trainer .tt-mini.rf-q{font-size:34px;line-height:1;padding-top:14px;align-items:start}
