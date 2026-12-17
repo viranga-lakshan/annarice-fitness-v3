@@ -248,3 +248,6 @@ body.trainer .t-hero .scroll-cue{display:none}
 /* testimonial monogram: initials in an angled teal tile (like the buttons) */
 body.trainer .tt-mini.rf-ini{width:56px;height:52px;border-radius:0;background:var(--rf-teal);color:#fff;font-family:Unbounded,sans-serif;font-weight:700;font-size:15px;letter-spacing:.02em;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,8px 100%)}
 body.trainer .tt-mini.rf-q{font-size:34px;line-height:1;padding-top:14px;align-items:start}
+
+/* FAQ: booking button under "How do I start?" */
+body.trainer .faq-list .faq-book{margin:4px 0 22px}
