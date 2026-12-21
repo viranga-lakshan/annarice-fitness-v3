@@ -146,19 +146,13 @@
     });
     document.addEventListener('click', function (e) {
       var t = e.target.closest && e.target.closest('[data-book]'); if (!t) return;
-      from = t; var pn = t.getAttribute('data-book'); bk.querySelector('.bk-prog').textContent = pn; bk.querySelector('.bk-prog2').textContent = '\u201c' + pn + '\u201d'; bk.querySelector('.bk-prog3').textContent = pn; bk.querySelector('.bk-copy').textContent = 'Copy'; step(1);
+      from = t; var pn = t.getAttribute('data-book'); bk.querySelector('.bk-prog').textContent = pn; bk.querySelector('.bk-prog3').textContent = pn; step(1);
       var f = bk.querySelector('iframe[data-src]'); warm();
       bk.showModal();
     });
     bk.querySelector('.bk-next').addEventListener('click', function () { step(2); b2.focus(); });
     bk.querySelector('.bk-back').addEventListener('click', function () { step(1); });
     bk.querySelector('.bk-done').addEventListener('click', function () { bk.close(); });
-    var cp = bk.querySelector('.bk-copy');
-    cp.addEventListener('click', function () {
-      var txt = bk.querySelector('.bk-prog').textContent, ok = function () { cp.textContent = 'Copied'; };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () {});
-      else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (x) {} ta.remove(); }
-    });
     bk.querySelector('.ap-x').addEventListener('click', function () { bk.close(); });
     bk.addEventListener('click', function (e) { if (e.target === bk) bk.close(); });
     bk.addEventListener('close', function () { if (from && from.focus) from.focus(); });
