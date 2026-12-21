@@ -128,7 +128,7 @@
   var hp = document.querySelector('.t-hero-photo img');
   if (hp && document.documentElement.classList.contains('anim')) addEventListener('scroll', function () { if (scrollY < innerHeight) hp.style.transform = 'translateY(' + (scrollY * .12) + 'px) scale(1.06)'; }, { passive: true });
 
-  // book a consultation (step 1: pick a time, step 2: purchase). The calendar is only loaded when the popup is opened.
+  // book a consultation (step 1: pick a time, step 2: done). The calendar is only loaded when the popup is opened.
   var bk = document.getElementById('book');
   if (bk && bk.showModal) {
     var b1 = bk.querySelector('.bk-1'), b2 = bk.querySelector('.bk-2'), li = bk.querySelectorAll('.bk-steps li'), from = null;
@@ -146,7 +146,7 @@
     });
     document.addEventListener('click', function (e) {
       var t = e.target.closest && e.target.closest('[data-book]'); if (!t) return;
-      from = t; bk.querySelector('.bk-prog').textContent = t.getAttribute('data-book'); step(1);
+      from = t; var pn = t.getAttribute('data-book'); bk.querySelector('.bk-prog').textContent = pn; bk.querySelector('.bk-prog2').textContent = '\u201c' + pn + '\u201d'; bk.querySelector('.bk-prog3').textContent = pn; bk.querySelector('.bk-copy').textContent = 'Copy'; step(1);
       var f = bk.querySelector('iframe[data-src]'); warm();
       bk.showModal();
     });
@@ -154,6 +154,13 @@
     did.addEventListener('change', function () { nx.disabled = !did.checked; });
     bk.querySelector('.bk-next').addEventListener('click', function () { step(2); b2.focus(); });
     bk.querySelector('.bk-back').addEventListener('click', function () { step(1); });
+    bk.querySelector('.bk-done').addEventListener('click', function () { bk.close(); });
+    var cp = bk.querySelector('.bk-copy');
+    cp.addEventListener('click', function () {
+      var txt = bk.querySelector('.bk-prog').textContent, ok = function () { cp.textContent = 'Copied'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () {});
+      else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (x) {} ta.remove(); }
+    });
     bk.querySelector('.ap-x').addEventListener('click', function () { bk.close(); });
     bk.addEventListener('click', function (e) { if (e.target === bk) bk.close(); });
     bk.addEventListener('close', function () { if (from && from.focus) from.focus(); });

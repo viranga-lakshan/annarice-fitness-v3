@@ -251,3 +251,9 @@ body.trainer .tt-mini.rf-q{font-size:34px;line-height:1;padding-top:14px;align-i
 
 /* FAQ: booking button under "How do I start?" */
 body.trainer .faq-list .faq-book{margin:4px 0 22px}
+
+/* booking popup: which program was chosen */
+.bk-foot .bk-note{flex:1 1 100%;font-size:14px;line-height:1.5;color:#e8e3d8}
+.bk-note b{color:#fff}
+.bk-copy{margin-left:6px;padding:3px 12px;min-height:28px;border:1px solid currentColor;border-radius:999px;background:transparent;color:var(--acc);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+@media (max-width:760px){.bk-foot .bk-note{font-size:12.5px;line-height:1.4}.bk-copy{min-height:32px}}
