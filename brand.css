@@ -274,3 +274,12 @@ body.trainer .faq-list .faq-book{margin:4px 0 22px}
 .bk-0 .bk-ask{max-width:380px;margin:0 auto 14px;color:#cfcabf}
 .bk-0 .btn{display:flex;max-width:380px;margin:6px auto 0;width:100%}
 @media (max-width:760px){.bk-0{padding:20px 16px;overflow:auto}.bk-steps li span{font-size:11.5px}.bk-steps{gap:6px}}
+/* booking details form: one required field, the rest optional */
+.bk-0 .bk-send{max-width:560px}
+.bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;text-align:left}
+.bk-grid label{margin:0 0 12px}.bk-grid label:first-child{grid-column:1/-1}
+.bk-send small{font-weight:500;color:#9fb5b0;margin-left:6px}
+.bk-send select{display:block;width:100%;margin-top:6px;min-height:46px;padding:10px 12px;border:1px solid #2c5a55;border-radius:4px;background:#fff;color:#0b1f1c;font:inherit;font-size:16px}
+.bk-send select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (max-width:560px){.bk-grid{grid-template-columns:1fr}}
+.bk-0 .bk-ask{max-width:460px}

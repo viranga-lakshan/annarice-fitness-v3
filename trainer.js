@@ -155,14 +155,15 @@
     bk.querySelector('.bk-back').addEventListener('click', function () { step(1); });
     bk.querySelector('.bk-done').addEventListener('click', function () { bk.close(); });
     // details first: name + email + program are emailed to Anna right away (the calendar form cannot carry the program), then the calendar opens
+    var extra = function (o) { ['phone', 'goal', 'experience', 'start'].forEach(function (k) { var v = (fm.elements[k].value || '').trim(); if (v) o[k] = v; }); return o; };
     fm.addEventListener('submit', function (e) {
       e.preventDefault();
       var nm = fm.elements.name.value.trim(), em = fm.elements.email.value.trim();
-      if (!nm || !/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(em)) { er.textContent = 'Please enter your name and a valid email.'; er.hidden = false; return; }
+      if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(em)) { er.textContent = 'Please enter a valid email.'; er.hidden = false; fm.elements.email.focus(); return; }
       er.hidden = true; sb.disabled = true; sb.textContent = 'Sending';
       var go = function () { step(1); },
         fail = function () { sb.disabled = false; sb.textContent = 'Continue to the calendar'; er.textContent = 'Could not send. Check your connection and try again.'; er.hidden = false; };
-      var body = JSON.stringify({ action: 'apply', site: bk.getAttribute('data-site'), fields: { name: nm, email: em, consent: 'yes', note: 'Chose this program and is opening the booking calendar: ' + bk.querySelector('.bk-prog').textContent } });
+      var body = JSON.stringify({ action: 'apply', site: bk.getAttribute('data-site'), fields: extra({ name: nm || em, email: em, consent: 'yes', note: 'Chose this program and is opening the booking calendar: ' + bk.querySelector('.bk-prog').textContent }) });
       try { fetch(bk.getAttribute('data-apply'), { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body }).then(go, fail); } catch (x) { go(); }
     });
     bk.querySelector('.ap-x').addEventListener('click', function () { bk.close(); });
