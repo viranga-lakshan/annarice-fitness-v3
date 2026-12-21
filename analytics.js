@@ -6,6 +6,8 @@
 (function () {
   var m = document.querySelector('meta[name="ga-measurement-id"]'), ID = m ? (m.getAttribute('content') || '').trim() : '';
   if (!/^G-[A-Z0-9]{6,14}$/.test(ID)) return;
+  // count only the real website, so previews, test copies and local checks never mix into the numbers
+  if (!/^(www\.)?ricefitness\.org$/.test(location.hostname)) return;
   var KEY = 'rf_analytics_consent';
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }

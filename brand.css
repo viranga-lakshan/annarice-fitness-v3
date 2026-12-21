@@ -290,3 +290,5 @@ body.trainer .faq-list .faq-book{margin:4px 0 22px}
 .rf-consent .rf-c-yes{background:var(--acc);color:#06211e}
 .rf-consent button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (max-width:760px){.rf-consent{left:10px;right:10px;bottom:84px;max-width:none}}
+
+.ftr-priv{margin-left:12px;color:inherit;text-decoration:underline;text-underline-offset:3px}.ftr-priv:focus-visible{outline:3px solid var(--acc);outline-offset:3px}

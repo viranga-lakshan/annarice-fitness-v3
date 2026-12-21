@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy | Rice Fitness</title>
+<meta name="description" content="How Rice Fitness handles the details you send through the website, Google Calendar booking and Google Analytics.">
+<link rel="canonical" href="https://ricefitness.org/privacy.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#06211e">
+<link rel="icon" href="assets/icon.png">
+<style>
+@font-face{font-family:Figtree;src:url(assets/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Unbounded;src:url(assets/unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#06211e;color:#e8e3d8;font:17px/1.65 Figtree,system-ui,sans-serif}
+a{color:#4fd3c1}a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+header{padding:20px clamp(18px,5vw,64px);border-bottom:1px solid #12403b}header a{font:800 18px Unbounded,sans-serif;color:#fff;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:40px clamp(18px,5vw,40px) 80px}
+h1{font:800 clamp(28px,5vw,44px)/1.1 Unbounded,sans-serif;margin:0 0 8px;color:#fff}h2{font:700 21px/1.3 Unbounded,sans-serif;margin:36px 0 8px;color:#fff}
+.upd{color:#9fb5b0;margin:0 0 24px}ul{padding-left:20px}li{margin:4px 0}
+.ch{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.ch button{min-height:44px;padding:10px 20px;border-radius:3px;border:1px solid #4fd3c1;background:transparent;color:#4fd3c1;font:700 16px Figtree,sans-serif;cursor:pointer}.ch .y{background:#4fd3c1;color:#06211e}
+.st{color:#9fb5b0;font-size:15px}
+footer{padding:24px clamp(18px,5vw,64px);border-top:1px solid #12403b;color:#9fb5b0;font-size:14px}
+</style>
+</head>
+<body>
+<header><a href="/" aria-label="ANNA RICE, back to the homepage">ANNA RICE</a></header>
+<main>
+<h1>Privacy Policy</h1>
+<p class="upd">Last updated: December 21, 2026</p>
+<p>This website belongs to Rice Fitness, the personal training and online coaching business of Anna Rice in Boston, Massachusetts. This page explains what information the website handles and why.</p>
+
+<h2>Details you send when you book</h2>
+<p>When you choose a program and press &ldquo;Continue to the calendar&rdquo;, the website sends the following to Anna by email: your email address (required), and, only if you enter them, your name, phone number, main goal, training experience and when you want to start, together with the program you chose. Anna uses this to reply to you and to prepare your consultation. We do not sell this information.</p>
+<p>The form is delivered through a Google Apps Script and Gmail, so Google processes it on its way to Anna.</p>
+
+<h2>Scheduling with Google Calendar</h2>
+<p>You pick a time on Anna&rsquo;s Google Calendar appointment page, which is shown inside this website. On that page you enter your name and email directly with Google, and Google&rsquo;s own privacy policy applies to it: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>. A video meeting link is created for the consultation.</p>
+
+<h2>Google Analytics</h2>
+<p>With your permission, we use Google Analytics 4 to count visits and to see which buttons and programs people use, so the website can be improved. It records things like the pages viewed, the type of device, the approximate location (country or region), how you arrived (for example Google or Instagram) and which buttons you press. It does not receive your name, email address, phone number or anything you type in the booking form.</p>
+<ul>
+<li>Analytics is off until you press &ldquo;Accept&rdquo; on the notice. If you press &ldquo;Decline&rdquo;, no analytics cookies are stored.</li>
+<li>IP addresses are anonymized, and advertising features and ad personalization are not used.</li>
+<li>Analytics data is kept for 14 months.</li>
+</ul>
+<p>You can change your choice here (it applies the next time a page loads):</p>
+<div class="ch"><button type="button" class="y" id="acc">Allow analytics</button><button type="button" id="dec">Do not allow analytics</button></div>
+<p class="st" id="status" role="status"></p>
+
+<h2>Cookies and storage</h2>
+<p>The website itself does not use advertising cookies. It stores one small value in your browser to remember your analytics choice. Google Analytics, if you accept it, and the embedded Google Calendar page may set their own cookies.</p>
+
+<h2>Links to other sites</h2>
+<p>The website links to Anna&rsquo;s Instagram page (@annarice.fitness). Instagram has its own privacy policy.</p>
+
+<h2>Your choices and rights</h2>
+<p>You can ask what information we hold about you, ask us to correct or delete it, or ask us to stop contacting you. Residents of some U.S. states, such as California, have additional rights over their personal information. To make a request, message Anna on Instagram (@annarice.fitness) or reply to any email she sent you, and we will respond as soon as we can.</p>
+
+<h2>Children</h2>
+<p>This website is for adults and is not directed to children under 13. We do not knowingly collect information from children.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the date at the top of this page will change.</p>
+<p><a href="/">Back to the homepage</a></p>
+</main>
+<footer>&copy; 2026 Rice Fitness. All rights reserved.</footer>
+<script>
+(function(){var K='rf_analytics_consent',st=document.getElementById('status');
+function show(){var v=null;try{v=localStorage.getItem(K)}catch(e){}st.textContent=v==='granted'?'Analytics is allowed.':v==='denied'?'Analytics is not allowed.':'You have not chosen yet. The notice will ask you on the homepage.'}
+function set(v){try{localStorage.setItem(K,v)}catch(e){}show()}
+document.getElementById('acc').addEventListener('click',function(){set('granted')});
+document.getElementById('dec').addEventListener('click',function(){set('denied')});show()})();
+</script>
+</body>
+</html>
