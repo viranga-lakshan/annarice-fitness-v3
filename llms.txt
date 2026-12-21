@@ -1,0 +1,17 @@
+# Rice Fitness
+
+> Rice Fitness is the personal training and online fitness coaching business of Anna Rice, an NPC bikini competitor and certified personal trainer (CPT) based in Boston, Massachusetts. Clients are coached online across the United States, and one on one sessions are in person with Anna.
+
+## Services
+- Monthly online coaching: a fully customized training program, weekly check-ins, personalized nutrition, mindset coaching, habits and lifestyle, sleep and recovery, one on one accountability and daily support. A three month commitment, then month to month.
+- One on one sessions: in-person personal training with Anna, alone or added to monthly coaching.
+- Virtual coaching: live coaching over video, from home or from your own gym.
+
+## About Anna Rice
+- Owner of Rice Fitness. Started training as a competitive bodybuilder in 2021 and first competed on stage in 2023, qualifying at a national level.
+- Credentials shown on her website: NPC Bikini Competitor, CPT, CNC.
+- Instagram: https://www.instagram.com/annarice.fitness/
+
+## Pages
+- Website: https://ricefitness.org/
+- Book a consultation: use the booking buttons on the website. Anna's calendar is used to choose a time.

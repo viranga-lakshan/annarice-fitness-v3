@@ -151,7 +151,7 @@
       warm();
       bk.showModal();
     });
-    bk.querySelector('.bk-next').addEventListener('click', function () { step(2); b2.focus(); });
+    bk.querySelector('.bk-next').addEventListener('click', function () { step(2); b2.focus(); document.dispatchEvent(new CustomEvent('rf:selfbooked', { detail: { program: bk.querySelector('.bk-prog').textContent } })); });
     bk.querySelector('.bk-back').addEventListener('click', function () { step(1); });
     bk.querySelector('.bk-done').addEventListener('click', function () { bk.close(); });
     // details first: name + email + program are emailed to Anna right away (the calendar form cannot carry the program), then the calendar opens
@@ -161,7 +161,7 @@
       var nm = fm.elements.name.value.trim(), em = fm.elements.email.value.trim();
       if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(em)) { er.textContent = 'Please enter a valid email.'; er.hidden = false; fm.elements.email.focus(); return; }
       er.hidden = true; sb.disabled = true; sb.textContent = 'Sending';
-      var go = function () { step(1); },
+      var go = function () { step(1); document.dispatchEvent(new CustomEvent('rf:lead', { detail: { program: bk.querySelector('.bk-prog').textContent } })); },
         fail = function () { sb.disabled = false; sb.textContent = 'Continue to the calendar'; er.textContent = 'Could not send. Check your connection and try again.'; er.hidden = false; };
       var body = JSON.stringify({ action: 'apply', site: bk.getAttribute('data-site'), fields: extra({ name: nm || em, email: em, consent: 'yes', note: 'Chose this program and is opening the booking calendar: ' + bk.querySelector('.bk-prog').textContent }) });
       try { fetch(bk.getAttribute('data-apply'), { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body }).then(go, fail); } catch (x) { go(); }

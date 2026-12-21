@@ -283,3 +283,10 @@ body.trainer .faq-list .faq-book{margin:4px 0 22px}
 .bk-send select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (max-width:560px){.bk-grid{grid-template-columns:1fr}}
 .bk-0 .bk-ask{max-width:460px}
+/* analytics notice (only appears when Google Analytics is switched on) */
+.rf-consent{position:fixed;left:16px;bottom:16px;z-index:60;max-width:380px;padding:14px 16px;border-radius:6px;background:#0b1f1c;color:#e8e3d8;border:1px solid #2c5a55;box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:13.5px;line-height:1.5}
+.rf-consent p{margin:0 0 10px}.rf-consent div{display:flex;gap:10px}
+.rf-consent button{min-height:40px;padding:8px 16px;border-radius:3px;border:1px solid var(--acc);background:transparent;color:var(--acc);font:inherit;font-weight:700;cursor:pointer}
+.rf-consent .rf-c-yes{background:var(--acc);color:#06211e}
+.rf-consent button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (max-width:760px){.rf-consent{left:10px;right:10px;bottom:84px;max-width:none}}
