@@ -9,8 +9,8 @@
 <link rel="preload" href="assets/unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="preload" as="image" href="img/anna-hero.webp">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anna Rice", "jobTitle": "Personal trainer", "image": "img/anna-hero.webp", "sameAs": ["https://www.instagram.com/annarice.fitness/"]}</script>
+<link rel="preload" as="image" href="img/anna-hero.webp?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anna Rice", "jobTitle": "Personal trainer", "image": "img/anna-hero.webp?v=2", "sameAs": ["https://www.instagram.com/annarice.fitness/"]}</script>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim','tn')</script>
 <link rel="stylesheet" href="styles.css?v=86b44fa0">
 <link rel="stylesheet" href="trainer.css?v=86b44fa0">
@@ -26,7 +26,7 @@
 <header class="hdr" id="hdr">
   <a class="logo" href="#top" aria-label="Personal Trainer ANNA RICE, back to top"><span>Personal Trainer</span> ANNA RICE</a>
   <nav class="nav" id="nav" aria-label="Main">
-    <a href="#about">About</a><a href="#programs">Programs</a><a href="#included">Coaching</a><a href="#pour">Videos</a><a href="#testimonials">Testimonials</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#programs">Programs</a><a href="#included">Coaching</a><a href="#testimonials">Testimonials</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
   </nav>
   <a class="btn btn-sm hdr-cta" href="#programs" data-cta>Book now</a>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
@@ -35,7 +35,7 @@
 <main id="main">
 <!-- HERO: the person first -->
 <section class="hero t-hero" id="top">
-  <div class="t-hero-photo"><picture class="hr on"><img src="img/anna-hero.webp" alt="Photo of Anna Rice" width="1600" height="2400" fetchpriority="high" decoding="async" style="object-position:50% 18%"></picture></div>
+  <div class="t-hero-photo"><picture class="hr on"><img src="img/anna-hero.webp?v=2" alt="Photo of Anna Rice" width="1440" height="1800" fetchpriority="high" decoding="async" style="object-position:50% 18%"></picture></div>
   <div class="t-hero-shade"></div>
   <div class="hero-in">
     
@@ -44,7 +44,6 @@
     <p class="hero-sub">️NPC Bikini Competitor || CPT || CNC in Boston, Massachusetts.</p>
     <div class="hero-cta">
       <a class="btn" href="#programs" data-cta>Book a consultation</a>
-      <a class="btn btn-ghost" href="#pour">Watch videos</a>
     </div>
     <ul class="t-social" aria-label="Social media"><li><a href="https://www.instagram.com/annarice.fitness/" target="_blank" rel="noopener nofollow" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a></li></ul>
   </div>
@@ -157,29 +156,6 @@
 </section>
 
 
-<!-- VIDEOS -->
-<section class="pour t-pour rf-vids" id="pour" aria-labelledby="pTitle">
-  <div class="wrap rf-vhead">
-    <div>
-      <p class="eyebrow">In motion</p>
-      <h2 id="pTitle" class="big">Watch a <em>session</em>.</h2>
-    </div>
-    <p class="rv">Short clips from the trainer's own Instagram. Tap to play; sound is optional.</p>
-  </div>
-  <div class="rf-reels">
-    <figure class="reel rv"><video muted loop playsinline preload="none" poster="reels/r1-poster.webp" data-src="reels/r1.mp4" width="540" height="960" aria-label="Video from Anna Rice"></video><button type="button" class="play" aria-label="Play video 1"><span></span></button><button type="button" class="snd" aria-pressed="false" aria-label="Sound for video 1" hidden></button></figure>
-    <figure class="reel rv"><video muted loop playsinline preload="none" poster="reels/r2-poster.webp" data-src="reels/r2.mp4" width="540" height="960" aria-label="Video from Anna Rice"></video><button type="button" class="play" aria-label="Play video 2"><span></span></button><button type="button" class="snd" aria-pressed="false" aria-label="Sound for video 2" hidden></button></figure>
-    <figure class="reel rv"><video muted loop playsinline preload="none" poster="reels/r3-poster.webp" data-src="reels/r3.mp4" width="540" height="960" aria-label="Video from Anna Rice"></video><button type="button" class="play" aria-label="Play video 3"><span></span></button><button type="button" class="snd" aria-pressed="false" aria-label="Sound for video 3" hidden></button></figure>
-    <figure class="reel rv"><video muted loop playsinline preload="none" poster="reels/r4-poster.webp" data-src="reels/r4.mp4" width="540" height="960" aria-label="Video from Anna Rice"></video><button type="button" class="play" aria-label="Play video 4"><span></span></button><button type="button" class="snd" aria-pressed="false" aria-label="Sound for video 4" hidden></button></figure>
-    <figure class="reel rv"><video muted loop playsinline preload="none" poster="reels/r5-poster.webp" data-src="reels/r5.mp4" width="540" height="960" aria-label="Video from Anna Rice"></video><button type="button" class="play" aria-label="Play video 5"><span></span></button><button type="button" class="snd" aria-pressed="false" aria-label="Sound for video 5" hidden></button></figure>
-  </div>
-  <p class="wrap rf-vtag"><span class="pour-tag">@annarice.fitness</span></p>
-</section>
-
-
-
-
-
 <!-- TESTIMONIALS: only what real clients said, added by the coach -->
 
 
@@ -276,10 +252,10 @@
     <ol class="bk-steps"><li class="on"><i>1</i><span>Pick a time</span></li><li><i>2</i><span>Get your coaching</span></li></ol>
     <div class="bk-1">
       <p class="bk-hint">Swipe up inside the calendar to see the dates and times <span aria-hidden="true">↓</span></p>
-      <div class="bk-frame"><span class="bk-load" role="status"><b aria-hidden="true"></b>Loading the calendar</span><iframe class="bk-cal" title="Pick a time in the calendar" data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ12pHnynPTQ8zzxCLCoA_GWDzSpaUXEmfgfdLleyuGtToE6t-KKvlcqSGUL3J9ozzIleJa9Vc0E?gv=true"></iframe></div>
+      <div class="bk-frame"><span class="bk-load" role="status"><b aria-hidden="true"></b>Loading the calendar</span><iframe class="bk-cal" title="Pick a time in the calendar" data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0lWFcN0veRjEheqek-eP4_dGszaLBmqfFGuRBAdyCOE2R_xRFV6peJbt3jPXLtr-gI_siarzjQ?gv=true"></iframe></div>
       
       <footer class="bk-foot">
-        <a class="bk-full" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ12pHnynPTQ8zzxCLCoA_GWDzSpaUXEmfgfdLleyuGtToE6t-KKvlcqSGUL3J9ozzIleJa9Vc0E" target="_blank" rel="noopener">Open the calendar full screen ↗</a>
+        <a class="bk-full" href="https://calendar.app.google/jpcxyoeco6W9sRfK8" target="_blank" rel="noopener">Open the calendar full screen ↗</a>
         <label class="bk-ok1"><input type="checkbox" class="bk-did"><span>I booked a time and received the invitation email</span></label>
         <button type="button" class="btn bk-next" disabled>Continue</button>
       </footer>
@@ -295,9 +271,9 @@
 </dialog>
 <dialog class="lb" id="lb" aria-label="Photo"><button class="lb-x" aria-label="Close">×</button><img alt="" id="lbImg"></dialog>
 
-<script>window.SITE = {"sizes":{"2024-04-03-c5r5lbrxkti-01":[1000,1173],"2024-07-21-c9s9whcrmhp-01":[1000,1250],"2024-07-24-c9z9cxbx3uy-02":[1000,667],"2024-08-08-c-y1nqirl45-02":[1000,913],"2024-11-07-dcfp6lhrri7-04":[1000,1250],"2024-11-07-dcfp6lhrri7-06":[1000,1250],"2024-12-01-ddbhw7lxusu-01":[1000,1250],"2025-01-02-devxganvpka-01":[1000,1250],"2025-01-02-devxganvpka-03":[1000,1249],"2025-02-24-dgdnd5sp9qz-01":[1000,1131],"2025-03-30-dh1cw1gx2-v-02":[1000,667],"2025-03-30-dh1cw1gx2-v-05":[1000,667],"2025-07-07-dlzqjv7xosn-01":[1000,1250],"2025-07-07-dlzqjv7xosn-02":[1000,1250],"2025-07-07-dlzqjv7xosn-03":[1440,1800],"2025-07-07-dlzqjv7xosn-04":[1000,1249],"2025-07-07-dlzqjv7xosn-06":[1000,1250],"2025-07-29-dmspghsryem-02":[1000,1250],"2025-07-29-dmspghsryem-04":[1000,1250],"2025-07-29-dmspghsryem-06":[1000,1250],"2025-08-06-dm-m1gnruio-01":[1000,1191],"2025-08-06-dm-m1gnruio-02":[1000,1189],"2026-05-28-dy5mhguitzn-01":[937,1250],"2026-05-28-dy5mhguitzn-05":[937,1250],"2026-08-10-db11-kzfv-0-01":[937,1250],"2026-08-10-db11-kzfv-0-02":[937,1250],"2026-08-10-db11-kzfv-0-03":[937,1250],"2026-08-10-db11-kzfv-0-04":[937,1250],"owner-20261203-011734-0":[1280,1600],"owner-20261203-011844-0":[1280,1600],"anna-pro-139":[1000,1500],"anna-gym-1":[1400,788],"anna-pro-134":[1000,1500],"anna-gym-2":[1400,960],"anna-gym-3":[1400,790]},"menu":{},"menuKeys":[],"gallery":[{"photo":"anna-pro-139","alt":"Anna Rice smiling in the gym, holding a weight plate","cat":"workout"},{"photo":"anna-gym-1","alt":"Anna Rice training on the cable machine","cat":"workout"},{"photo":"anna-gym-2","alt":"Anna Rice training on the cable machine","cat":"workout"},{"photo":"anna-gym-3","alt":"Anna Rice doing lateral raises with dumbbells","cat":"workout"},{"photo":"anna-pro-134","alt":"Anna Rice doing a back extension","cat":"workout"}],"hours":[],"timezone":"America/New_York","closures":[],"strips":{"a":[],"b":[]},"reels":[{"src":"reels/r1.mp4","poster":"reels/r1-poster.webp","chips":[],"label":"Video from Anna Rice"},{"src":"reels/r2.mp4","poster":"reels/r2-poster.webp","chips":[],"label":"Video from Anna Rice"},{"src":"reels/r3.mp4","poster":"reels/r3-poster.webp","chips":[],"label":"Video from Anna Rice"},{"src":"reels/r4.mp4","poster":"reels/r4-poster.webp","chips":[],"label":"Video from Anna Rice"},{"src":"reels/r5.mp4","poster":"reels/r5-poster.webp","chips":[],"label":"Video from Anna Rice"}],"lang":"en","t":{},"apply":{"mode":"demo","url":"","site":"annarice.fitness_Website","email":""}};</script>
+<script>window.SITE = {"sizes":{"2024-04-03-c5r5lbrxkti-01":[1000,1173],"2024-07-21-c9s9whcrmhp-01":[1000,1250],"2024-07-24-c9z9cxbx3uy-02":[1000,667],"2024-08-08-c-y1nqirl45-02":[1000,913],"2024-11-07-dcfp6lhrri7-04":[1000,1250],"2024-11-07-dcfp6lhrri7-06":[1000,1250],"2024-12-01-ddbhw7lxusu-01":[1000,1250],"2025-01-02-devxganvpka-01":[1000,1250],"2025-01-02-devxganvpka-03":[1000,1249],"2025-02-24-dgdnd5sp9qz-01":[1000,1131],"2025-03-30-dh1cw1gx2-v-02":[1000,667],"2025-03-30-dh1cw1gx2-v-05":[1000,667],"2025-07-07-dlzqjv7xosn-01":[1000,1250],"2025-07-07-dlzqjv7xosn-02":[1000,1250],"2025-07-07-dlzqjv7xosn-03":[1440,1800],"2025-07-07-dlzqjv7xosn-04":[1000,1249],"2025-07-07-dlzqjv7xosn-06":[1000,1250],"2025-07-29-dmspghsryem-02":[1000,1250],"2025-07-29-dmspghsryem-04":[1000,1250],"2025-07-29-dmspghsryem-06":[1000,1250],"2025-08-06-dm-m1gnruio-01":[1000,1191],"2025-08-06-dm-m1gnruio-02":[1000,1189],"2026-05-28-dy5mhguitzn-01":[937,1250],"2026-05-28-dy5mhguitzn-05":[937,1250],"2026-08-10-db11-kzfv-0-01":[937,1250],"2026-08-10-db11-kzfv-0-02":[937,1250],"2026-08-10-db11-kzfv-0-03":[937,1250],"2026-08-10-db11-kzfv-0-04":[937,1250],"owner-20261203-011734-0":[1280,1600],"owner-20261203-011844-0":[1280,1600],"anna-pro-139":[1000,1500],"anna-gym-1":[1400,788],"anna-pro-134":[1000,1500],"anna-gym-2":[1400,960],"anna-gym-3":[1400,790]},"menu":{},"menuKeys":[],"gallery":[{"photo":"anna-pro-139","alt":"Anna Rice smiling in the gym, holding a weight plate","cat":"workout"},{"photo":"anna-gym-1","alt":"Anna Rice training on the cable machine","cat":"workout"},{"photo":"anna-gym-2","alt":"Anna Rice training on the cable machine","cat":"workout"},{"photo":"anna-gym-3","alt":"Anna Rice doing lateral raises with dumbbells","cat":"workout"},{"photo":"anna-pro-134","alt":"Anna Rice doing a back extension","cat":"workout"}],"hours":[],"timezone":"America/New_York","closures":[],"strips":{"a":[],"b":[]},"reels":[],"lang":"en","t":{},"apply":{"mode":"demo","url":"","site":"annarice.fitness_Website","email":""}};</script>
 <script src="app.js?v=86b44fa0"></script>
 <script src="trainer.js?v=86b44fa0"></script>
-<script src="reels.js?v=1" defer></script>
+
 </body>
 </html>
