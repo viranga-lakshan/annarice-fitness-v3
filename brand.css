@@ -266,3 +266,11 @@ body.trainer .faq-list .faq-book{margin:4px 0 22px}
 .bk-send input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .bk-err{margin:0 0 10px;font-size:14px;color:#ffb4a8;text-align:center}
 .bk-2 .bk-sent{margin-top:6px}
+/* three steps: details, calendar, done */
+.bk-steps li:not(:last-child){flex:1}
+.bk-steps li:not(:last-child)::after{content:"";flex:1;height:2px;border-radius:2px;background:rgba(244,241,234,.14);min-width:10px}
+.bk-0[hidden]{display:none}
+.bk-0{text-align:center;padding:14px 0 6px}.bk-0 h3{margin:6px 0 10px;font-size:26px;color:#f4f1ea}
+.bk-0 .bk-ask{max-width:380px;margin:0 auto 14px;color:#cfcabf}
+.bk-0 .btn{display:flex;max-width:380px;margin:6px auto 0;width:100%}
+@media (max-width:760px){.bk-0{padding:20px 16px;overflow:auto}.bk-steps li span{font-size:11.5px}.bk-steps{gap:6px}}

@@ -131,9 +131,9 @@
   // book a consultation (step 1: pick a time, step 2: booked + name/email sent to Anna). The calendar is only loaded when the popup is opened.
   var bk = document.getElementById('book');
   if (bk && bk.showModal) {
-    var b1 = bk.querySelector('.bk-1'), b2 = bk.querySelector('.bk-2'), li = bk.querySelectorAll('.bk-steps li'), from = null;
-    var fm0 = function () { var f = bk.querySelector('.bk-send'); if (!f) return; f.hidden = false; f.reset(); var b = f.querySelector('button'); b.disabled = false; b.textContent = 'Send to Anna'; bk.querySelector('.bk-err').hidden = true; bk.querySelector('.bk-sent').hidden = true; bk.querySelector('.bk-done').hidden = true; };
-    var step = function (n) { b1.hidden = n !== 1; b2.hidden = n !== 2; li[0].classList.toggle('on', n === 1); li[1].classList.toggle('on', n === 2); };
+    var b0 = bk.querySelector('.bk-0'), b1 = bk.querySelector('.bk-1'), b2 = bk.querySelector('.bk-2'), li = bk.querySelectorAll('.bk-steps li'), from = null;
+    var fm = bk.querySelector('.bk-send'), er = bk.querySelector('.bk-err'), sb = fm.querySelector('button');
+    var step = function (n) { b0.hidden = n !== 0; b1.hidden = n !== 1; b2.hidden = n !== 2; for (var q = 0; q < li.length; q++) li[q].classList.toggle('on', q === n); };
     // the calendar is loaded early (when the programs come near, or when a button is about to be pressed), so the popup opens ready
     var warm = function () { var f = bk.querySelector('iframe[data-src]'); if (!f || f.getAttribute('src')) return; f.addEventListener('load', function () { f.parentNode.classList.add('ready'); }); f.src = f.getAttribute('data-src'); };
     var near = document.getElementById('programs');
@@ -147,25 +147,23 @@
     });
     document.addEventListener('click', function (e) {
       var t = e.target.closest && e.target.closest('[data-book]'); if (!t) return;
-      from = t; fm0(); var pn = t.getAttribute('data-book'); bk.querySelector('.bk-prog').textContent = pn; bk.querySelector('.bk-prog3').textContent = pn; step(1);
-      var f = bk.querySelector('iframe[data-src]'); warm();
+      from = t; fm.reset(); er.hidden = true; sb.disabled = false; sb.textContent = 'Continue to the calendar'; var pn = t.getAttribute('data-book'); bk.querySelector('.bk-prog').textContent = pn; bk.querySelector('.bk-prog3').textContent = pn; bk.querySelector('.bk-prog4').textContent = pn; step(0);
+      warm();
       bk.showModal();
     });
     bk.querySelector('.bk-next').addEventListener('click', function () { step(2); b2.focus(); });
     bk.querySelector('.bk-back').addEventListener('click', function () { step(1); });
     bk.querySelector('.bk-done').addEventListener('click', function () { bk.close(); });
-    // tell Anna which program the visitor chose (the calendar form cannot carry it): name + email + program go to her by email
-    var fm = bk.querySelector('.bk-send'), er = bk.querySelector('.bk-err'), sent = bk.querySelector('.bk-sent'), dn = bk.querySelector('.bk-done');
+    // details first: name + email + program are emailed to Anna right away (the calendar form cannot carry the program), then the calendar opens
     fm.addEventListener('submit', function (e) {
       e.preventDefault();
       var nm = fm.elements.name.value.trim(), em = fm.elements.email.value.trim();
       if (!nm || !/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(em)) { er.textContent = 'Please enter your name and a valid email.'; er.hidden = false; return; }
-      er.hidden = true;
-      var btn = fm.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending';
-      var fin = function () { fm.hidden = true; sent.hidden = false; dn.hidden = false; dn.focus(); };
-      var body = JSON.stringify({ action: 'apply', site: bk.getAttribute('data-site'), fields: { name: nm, email: em, consent: 'yes', note: 'Booked a free consultation in the calendar for: ' + bk.querySelector('.bk-prog').textContent } });
-      try { fetch(bk.getAttribute('data-apply'), { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body }).then(fin, function () { btn.disabled = false; btn.textContent = 'Send to Anna'; er.textContent = 'Could not send. Check your connection and try again.'; er.hidden = false; }); }
-      catch (x) { fin(); }
+      er.hidden = true; sb.disabled = true; sb.textContent = 'Sending';
+      var go = function () { step(1); },
+        fail = function () { sb.disabled = false; sb.textContent = 'Continue to the calendar'; er.textContent = 'Could not send. Check your connection and try again.'; er.hidden = false; };
+      var body = JSON.stringify({ action: 'apply', site: bk.getAttribute('data-site'), fields: { name: nm, email: em, consent: 'yes', note: 'Chose this program and is opening the booking calendar: ' + bk.querySelector('.bk-prog').textContent } });
+      try { fetch(bk.getAttribute('data-apply'), { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body }).then(go, fail); } catch (x) { go(); }
     });
     bk.querySelector('.ap-x').addEventListener('click', function () { bk.close(); });
     bk.addEventListener('click', function (e) { if (e.target === bk) bk.close(); });
