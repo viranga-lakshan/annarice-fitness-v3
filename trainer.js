@@ -128,10 +128,11 @@
   var hp = document.querySelector('.t-hero-photo img');
   if (hp && document.documentElement.classList.contains('anim')) addEventListener('scroll', function () { if (scrollY < innerHeight) hp.style.transform = 'translateY(' + (scrollY * .12) + 'px) scale(1.06)'; }, { passive: true });
 
-  // book a consultation (step 1: pick a time, step 2: done). The calendar is only loaded when the popup is opened.
+  // book a consultation (step 1: pick a time, step 2: booked + name/email sent to Anna). The calendar is only loaded when the popup is opened.
   var bk = document.getElementById('book');
   if (bk && bk.showModal) {
     var b1 = bk.querySelector('.bk-1'), b2 = bk.querySelector('.bk-2'), li = bk.querySelectorAll('.bk-steps li'), from = null;
+    var fm0 = function () { var f = bk.querySelector('.bk-send'); if (!f) return; f.hidden = false; f.reset(); var b = f.querySelector('button'); b.disabled = false; b.textContent = 'Send to Anna'; bk.querySelector('.bk-err').hidden = true; bk.querySelector('.bk-sent').hidden = true; bk.querySelector('.bk-done').hidden = true; };
     var step = function (n) { b1.hidden = n !== 1; b2.hidden = n !== 2; li[0].classList.toggle('on', n === 1); li[1].classList.toggle('on', n === 2); };
     // the calendar is loaded early (when the programs come near, or when a button is about to be pressed), so the popup opens ready
     var warm = function () { var f = bk.querySelector('iframe[data-src]'); if (!f || f.getAttribute('src')) return; f.addEventListener('load', function () { f.parentNode.classList.add('ready'); }); f.src = f.getAttribute('data-src'); };
@@ -146,13 +147,26 @@
     });
     document.addEventListener('click', function (e) {
       var t = e.target.closest && e.target.closest('[data-book]'); if (!t) return;
-      from = t; var pn = t.getAttribute('data-book'); bk.querySelector('.bk-prog').textContent = pn; bk.querySelector('.bk-prog3').textContent = pn; step(1);
+      from = t; fm0(); var pn = t.getAttribute('data-book'); bk.querySelector('.bk-prog').textContent = pn; bk.querySelector('.bk-prog3').textContent = pn; step(1);
       var f = bk.querySelector('iframe[data-src]'); warm();
       bk.showModal();
     });
     bk.querySelector('.bk-next').addEventListener('click', function () { step(2); b2.focus(); });
     bk.querySelector('.bk-back').addEventListener('click', function () { step(1); });
     bk.querySelector('.bk-done').addEventListener('click', function () { bk.close(); });
+    // tell Anna which program the visitor chose (the calendar form cannot carry it): name + email + program go to her by email
+    var fm = bk.querySelector('.bk-send'), er = bk.querySelector('.bk-err'), sent = bk.querySelector('.bk-sent'), dn = bk.querySelector('.bk-done');
+    fm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nm = fm.elements.name.value.trim(), em = fm.elements.email.value.trim();
+      if (!nm || !/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(em)) { er.textContent = 'Please enter your name and a valid email.'; er.hidden = false; return; }
+      er.hidden = true;
+      var btn = fm.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending';
+      var fin = function () { fm.hidden = true; sent.hidden = false; dn.hidden = false; dn.focus(); };
+      var body = JSON.stringify({ action: 'apply', site: bk.getAttribute('data-site'), fields: { name: nm, email: em, consent: 'yes', note: 'Booked a free consultation in the calendar for: ' + bk.querySelector('.bk-prog').textContent } });
+      try { fetch(bk.getAttribute('data-apply'), { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body }).then(fin, function () { btn.disabled = false; btn.textContent = 'Send to Anna'; er.textContent = 'Could not send. Check your connection and try again.'; er.hidden = false; }); }
+      catch (x) { fin(); }
+    });
     bk.querySelector('.ap-x').addEventListener('click', function () { bk.close(); });
     bk.addEventListener('click', function (e) { if (e.target === bk) bk.close(); });
     bk.addEventListener('close', function () { if (from && from.focus) from.focus(); });
