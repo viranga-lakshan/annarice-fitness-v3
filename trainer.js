@@ -150,8 +150,6 @@
       var f = bk.querySelector('iframe[data-src]'); warm();
       bk.showModal();
     });
-    var did = bk.querySelector('.bk-did'), nx = bk.querySelector('.bk-next');
-    did.addEventListener('change', function () { nx.disabled = !did.checked; });
     bk.querySelector('.bk-next').addEventListener('click', function () { step(2); b2.focus(); });
     bk.querySelector('.bk-back').addEventListener('click', function () { step(1); });
     bk.querySelector('.bk-done').addEventListener('click', function () { bk.close(); });

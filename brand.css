@@ -257,3 +257,5 @@ body.trainer .faq-list .faq-book{margin:4px 0 22px}
 .bk-note b{color:#fff}
 .bk-copy{margin-left:6px;padding:3px 12px;min-height:28px;border:1px solid currentColor;border-radius:999px;background:transparent;color:var(--acc);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 @media (max-width:760px){.bk-foot .bk-note{font-size:12.5px;line-height:1.4}.bk-copy{min-height:32px}}
+.bk-foot{justify-content:flex-end}
+@media (max-width:760px){.bk-foot .btn{width:100%}}
