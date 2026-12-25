@@ -292,3 +292,30 @@ body.trainer .faq-list .faq-book{margin:4px 0 22px}
 @media (max-width:760px){.rf-consent{left:10px;right:10px;bottom:84px;max-width:none}}
 
 .ftr-priv{margin-left:12px;color:inherit;text-decoration:underline;text-underline-offset:3px}.ftr-priv:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+/* ---- opening animation (same idea as the client packages page) ---- */
+.rf-intro{display:none}
+.rf-intro-on .rf-intro{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 34%,#17635a 0,var(--rf-deep,#114b45) 34%,var(--rf-ink,#06211e) 78%);animation:rfOut .6s 5.4s both}
+.rf-stage{width:min(62vw,430px);perspective:1100px}
+.rf-logo3d{position:relative;width:100%;aspect-ratio:1004/463;transform-style:preserve-3d;transform:rotateX(var(--rx,8deg)) rotateY(var(--ry,-18deg))}
+.rf-part{position:absolute;inset:0;transform-style:preserve-3d;animation:rfFly 1.5s cubic-bezier(.16,1,.3,1) both}
+.rf-part:nth-child(1){--fx:-70vw;--fy:-12vh;--fr:-70deg}
+.rf-part:nth-child(2){--fx:60vw;--fy:-50vh;--fr:60deg;animation-delay:.14s}
+.rf-part:nth-child(3){--fx:40vw;--fy:60vh;--fr:90deg;animation-delay:.28s}
+.rf-logo3d svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+@keyframes rfFly{from{transform:translate3d(var(--fx),var(--fy),-500px) rotateY(var(--fr)) rotateZ(var(--fr))}to{transform:none}}
+.rf-intro.open{animation:rfOut .7s .4s both!important;pointer-events:none}
+.rf-intro.open .rf-part{animation:rfBurst .95s cubic-bezier(.6,0,.9,.4) both}
+@keyframes rfOut{to{opacity:0;visibility:hidden}}
+@keyframes rfBurst{to{transform:translate3d(calc(var(--fx)*.55),calc(var(--fy)*.5),780px) rotateZ(calc(var(--fr)*.2))}}
+/* the hero moves in after the cover opens */
+.rf-go .t-name{animation:rfRise 1s .15s cubic-bezier(.16,1,.3,1) both}
+.rf-go .t-hero .eyebrow,.rf-go .t-hero .hero-sub,.rf-go .t-hero .hero-cta,.rf-go .t-hero .t-social{animation:rfUp .9s .55s cubic-bezier(.16,1,.3,1) both}
+.rf-go .t-hero-photo{animation:rfWipe 1.3s .05s cubic-bezier(.16,1,.3,1) both}
+.rf-go .t-hero-shade::after{animation:rfSlash 1.2s .35s cubic-bezier(.16,1,.3,1) both}
+@keyframes rfRise{from{clip-path:inset(0 -10% 100% -10%);transform:translateY(60%)}to{clip-path:inset(-10%);transform:none}}
+@keyframes rfUp{from{transform:translateY(24px);opacity:0}}
+@keyframes rfWipe{from{clip-path:polygon(100% 0,100% 0,100% 100%,126% 100%)}}
+@keyframes rfSlash{from{transform:translateY(-101%)}}
+@media (max-width:899px){@keyframes rfWipe{from{clip-path:polygon(0 0,100% 0,100% 0,0 0)}}}
+@media (prefers-reduced-motion:reduce){.rf-intro,.rf-intro-on .rf-intro{display:none!important}}
